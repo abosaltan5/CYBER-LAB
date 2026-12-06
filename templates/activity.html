@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}سجل النشاطات | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="activity-section">
+
+    <div class="activity-header">
+        <div>
+            <span class="activity-label">USER HISTORY</span>
+            <h1>سجل النشاطات</h1>
+            <p>تابع إنجازاتك وتطورك داخل أكاديمية CYBER LAB.</p>
+        </div>
+
+        <div class="activity-icon">⌁</div>
+    </div>
+
+    <div class="activity-summary">
+        <div class="activity-summary-card">
+            <span>إجمالي النشاطات</span>
+            <strong>{{ activities|length if activities else 0 }}</strong>
+        </div>
+
+        <div class="activity-summary-card">
+            <span>حالة السجل</span>
+            <strong class="activity-status">ACTIVE</strong>
+        </div>
+    </div>
+
+    <div class="activity-panel">
+
+        <div class="activity-panel-header">
+            <div>
+                <h2>آخر النشاطات</h2>
+                <p>تفاصيل أنشطتك داخل المنصة</p>
+            </div>
+
+            <span class="activity-live">ACTIVITY LOG</span>
+        </div>
+
+        {% if activities %}
+
+            <div class="activity-list">
+
+                {% for activity in activities %}
+
+                    <article class="activity-item">
+
+                        <div class="activity-marker">
+                            <span></span>
+                        </div>
+
+                        <div class="activity-details">
+
+                            <div class="activity-item-top">
+                                <h3>{{ activity.title }}</h3>
+
+                                <span class="activity-category">
+                                    {{ activity.category|default('GENERAL') }}
+                                </span>
+                            </div>
+
+                            <p>
+                                {{ activity.description|default('تم تسجيل هذا النشاط.') }}
+                            </p>
+
+                            <time>
+                                {{ activity.created_at|default('تاريخ غير متوفر') }}
+                            </time>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="activity-empty">
+                <div class="activity-empty-icon">⌁</div>
+
+                <h3>لا توجد نشاطات حتى الآن</h3>
+
+                <p>
+                    ستظهر إنجازاتك هنا عندما تبدأ بإكمال الدروس
+                    واجتياز الاختبارات داخل الأكاديمية.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="activity-footer">
+        <span>CYBER LAB ACADEMY</span>
+        <span>YOUR PROGRESS MATTERS</span>
+    </div>
+
+</section>
+
+{% endblock %}

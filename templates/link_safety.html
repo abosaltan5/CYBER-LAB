@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}مركز أمان الروابط{% endblock %}
+
+{% block content %}
+<div class="link-safety-page">
+
+    <header class="link-safety-header">
+        <div>
+            <span class="link-safety-tag">CYBER LAB ACADEMY</span>
+            <h1>مركز أمان الروابط</h1>
+            <p>تحليل مؤشرات الروابط المشبوهة بطريقة تعليمية ومحلية.</p>
+        </div>
+        <div class="link-safety-icon">🔗</div>
+    </header>
+
+    <div class="link-safety-warning">
+        تنبيه: هذه الأداة لا تفتح الروابط ولا تتصل بها. التحليل يعتمد
+        على خصائص عنوان الرابط فقط، ولا يضمن اكتشاف جميع الروابط الخطرة.
+    </div>
+
+    <section class="link-safety-panel">
+        <h2>فحص عنوان الرابط</h2>
+        <label for="link-safety-input">أدخل عنوان URL</label>
+
+        <input
+            type="text"
+            id="link-safety-input"
+            placeholder="https://example.com"
+            autocomplete="off"
+            spellcheck="false"
+            dir="ltr"
+        >
+
+        <button type="button" id="link-safety-check">
+            تحليل الرابط
+        </button>
+
+        <button type="button" id="link-safety-clear" class="link-safety-clear">
+            مسح النتائج
+        </button>
+    </section>
+
+    <section id="link-safety-results" class="link-safety-results" hidden>
+        <h2>نتيجة التحليل</h2>
+
+        <div id="link-safety-summary" class="link-safety-summary"></div>
+
+        <div class="link-safety-details">
+            <div class="link-safety-row">
+                <span>النطاق</span>
+                <strong id="link-safety-domain">—</strong>
+            </div>
+
+            <div class="link-safety-row">
+                <span>البروتوكول</span>
+                <strong id="link-safety-protocol">—</strong>
+            </div>
+
+            <div class="link-safety-row">
+                <span>طول الرابط</span>
+                <strong id="link-safety-length">—</strong>
+            </div>
+        </div>
+
+        <h3>المؤشرات المكتشفة</h3>
+        <div id="link-safety-indicators" class="link-safety-indicators"></div>
+    </section>
+
+    <section class="link-safety-tips">
+        <h2>نصائح للحماية</h2>
+        <ul>
+            <li>تحقق من اسم النطاق قبل إدخال أي معلومات.</li>
+            <li>لا تثق بالروابط التي تطلب بيانات الحساب بشكل مفاجئ.</li>
+            <li>انتبه للأسماء التي تقلّد مواقع معروفة.</li>
+            <li>وجود HTTPS وحده لا يعني أن الموقع موثوق.</li>
+            <li>لا تفتح الروابط المجهولة لمجرد اختبارها.</li>
+        </ul>
+    </section>
+
+    <footer class="link-safety-footer">
+        CYBER LAB — EDUCATIONAL LINK SAFETY TOOL
+    </footer>
+
+</div>
+
+<script>
+(function () {
+    const input = document.getElementById("link-safety-input");
+    const checkButton = document.getElementById("link-safety-check");
+    const clearButton = document.getElementById("link-safety-clear");
+    const results = document.getElementById("link-safety-results");
+    const summary = document.getElementById("link-safety-summary");
+    const domainOutput = document.getElementById("link-safety-domain");
+    const protocolOutput = document.getElementById("link-safety-protocol");
+    const lengthOutput = document.getElementById("link-safety-length");
+    const indicatorsOutput = document.getElementById("link-safety-indicators");
+
+    function addIndicator(message) {
+        const item = document.createElement("div");
+        item.className = "link-safety-indicator";
+        item.textContent = message;
+        indicatorsOutput.appendChild(item);
+    }
+
+    function analyzeLink() {
+        const raw = input.value.trim();
+
+        if (!raw) {
+            alert("أدخل عنوان الرابط أولاً.");
+            return;
+        }
+
+        if (/\s/.test(raw)) {
+            alert("عنوان الرابط يحتوي على مسافات غير متوقعة.");
+            return;
+        }
+
+        let parsed;
+
+        try {
+            parsed = new URL(
+                /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)
+                    ? raw
+                    : "https://" + raw
+            );
+        } catch {
+            alert("تعذر قراءة عنوان الرابط. تحقق من الصيغة.");
+            return;
+        }
+
+        const flags = [];
+        const hostname = parsed.hostname.toLowerCase();
+
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+            flags.push("بروتوكول غير معتاد");
+        }
+
+        if (parsed.protocol === "http:") {
+            flags.push("الرابط لا يستخدم HTTPS");
+        }
+
+        if (parsed.username || parsed.password) {
+            flags.push("يحتوي العنوان على بيانات مستخدم قبل النطاق");
+        }
+
+        if (hostname.startsWith("xn--") || hostname.includes(".xn--")) {
+            flags.push("النطاق يحتوي على صيغة Punycode");
+        }
+
+        if (hostname.split(".").length >= 5) {
+            flags.push("النطاق يحتوي على مستويات فرعية كثيرة");
+        }
+
+        if (hostname.length > 50) {
+            flags.push("اسم النطاق طويل بشكل ملحوظ");
+        }
+
+        if (raw.includes("@")) {
+            flags.push("يحتوي العنوان على الرمز @");
+        }
+
+        if (parsed.port && !["80", "443"].includes(parsed.port)) {
+            flags.push("يستخدم منفذ اتصال غير شائع");
+        }
+
+        if (raw.length > 150) {
+            flags.push("عنوان الرابط طويل");
+        }
+
+        if (
+            /bit\.ly|tinyurl\.com|t\.co|is\.gd|cutt\.ly/i.test(hostname)
+        ) {
+            flags.push("يستخدم خدمة اختصار روابط");
+        }
+
+        if (flags.length === 0) {
+            flags.push("لم يتم العثور على مؤشرات واضحة ضمن الفحوصات البسيطة");
+        }
+
+        results.hidden = false;
+        domainOutput.textContent = hostname;
+        protocolOutput.textContent = parsed.protocol;
+        lengthOutput.textContent = raw.length + " حرف";
+
+        summary.textContent = flags.length > 1 ||
+            !flags[0].startsWith("لم يتم")
+            ? "تم اكتشاف مؤشرات تستحق المراجعة"
+            : "لم تظهر مؤشرات واضحة في الفحص المحلي";
+
+        indicatorsOutput.replaceChildren();
+
+        flags.forEach(addIndicator);
+    }
+
+    function clearResults() {
+        input.value = "";
+        results.hidden = true;
+        summary.textContent = "";
+        indicatorsOutput.replaceChildren();
+        input.focus();
+    }
+
+    checkButton.addEventListener("click", analyzeLink);
+
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            analyzeLink();
+        }
+    });
+
+    clearButton.addEventListener("click", clearResults);
+})();
+</script>
+{% endblock %}

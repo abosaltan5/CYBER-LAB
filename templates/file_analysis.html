@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+
+{% block title %}تحليل الملفات | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="file-analysis-page">
+
+    <header class="file-analysis-header">
+        <span class="file-analysis-tag">CYBER LAB - FILE INTELLIGENCE</span>
+        <h1>مركز تحليل الملفات</h1>
+        <p>
+            افحص معلومات الملفات واحسب بصمتها الرقمية،
+            وتعرّف على المؤشرات التي تستحق الانتباه.
+        </p>
+    </header>
+
+    <div class="file-analysis-warning">
+        <strong>تنبيه أمني</strong>
+        <p>
+            هذا الفحص تعليمي أولي. لا يتم تشغيل الملفات أو تثبيتها
+            أو رفعها إلى الإنترنت. ولا يمكن اعتبار نتيجة الفحص
+            دليلًا قاطعًا على سلامة الملف.
+        </p>
+    </div>
+
+    <div class="file-analysis-panel">
+        <h2>اختر ملفًا للتحليل</h2>
+
+        <label for="file-input" class="file-upload-area">
+            <span class="file-upload-icon">+</span>
+            <strong>اضغط لاختيار ملف</strong>
+            <span>يمكنك اختيار ملف من جهازك</span>
+        </label>
+
+        <input type="file" id="file-input">
+
+        <p class="file-analysis-note">
+            اختر ملفًا تعرف مصدره. لا تفتح الملفات المشبوهة.
+        </p>
+    </div>
+
+    <div class="file-analysis-results" id="file-results" hidden>
+
+        <h2>معلومات الملف</h2>
+
+        <div class="file-result-summary" id="file-summary">
+            تم اختيار الملف.
+        </div>
+
+        <div class="file-result-details">
+
+            <div class="file-result-row">
+                <span>اسم الملف</span>
+                <strong id="file-name">-</strong>
+            </div>
+
+            <div class="file-result-row">
+                <span>نوع الملف</span>
+                <strong id="file-type">-</strong>
+            </div>
+
+            <div class="file-result-row">
+                <span>الامتداد</span>
+                <strong id="file-extension">-</strong>
+            </div>
+
+            <div class="file-result-row">
+                <span>الحجم</span>
+                <strong id="file-size">-</strong>
+            </div>
+
+            <div class="file-result-row">
+                <span>آخر تعديل</span>
+                <strong id="file-date">-</strong>
+            </div>
+
+            <div class="file-result-row">
+                <div class="file-result-row">
+                    <span>توقيع الملف الفعلي</span>
+                    <strong id="file-signature" dir="ltr">جارٍ الفحص...</strong>
+                </div>
+                <span>SHA-256</span>
+                <strong id="file-hash" dir="ltr">جارٍ الحساب...</strong>
+            </div>
+
+        </div>
+
+        <h3>المؤشرات الأمنية</h3>
+
+        <ul class="file-indicators" id="file-indicators"></ul>
+
+        <button type="button" id="file-clear-btn">
+            مسح النتائج
+        </button>
+
+    </div>
+
+    <div class="file-analysis-tips">
+        <h2>إرشادات أمنية</h2>
+
+        <ul>
+            <li>لا تثبّت ملفات APK مجهولة المصدر.</li>
+            <li>تحقق من مصدر الملف قبل استخدامه.</li>
+            <li>لا تعتمد على امتداد الملف وحده لمعرفة نوعه.</li>
+            <li>قارن بصمة SHA-256 مع بصمة منشورة من مصدر رسمي موثوق.</li>
+            <li>لا تشارك الملفات التي تحتوي على معلومات شخصية.</li>
+        </ul>
+    </div>
+
+    <footer class="file-analysis-footer">
+        CYBER LAB ACADEMY — INSPECT BEFORE YOU OPEN.
+    </footer>
+
+</section>
+
+<script>
+(function () {
+    const input = document.getElementById("file-input");
+    const results = document.getElementById("file-results");
+    const summary = document.getElementById("file-summary");
+    const indicators = document.getElementById("file-indicators");
+    const clearBtn = document.getElementById("file-clear-btn");
+
+    const maxSize = 50 * 1024 * 1024;
+
+    function setText(id, value) {
+        document.getElementById(id).textContent = value;
+    }
+
+    function addIndicator(message, type) {
+        const item = document.createElement("li");
+        item.textContent = message;
+        item.className = type;
+        indicators.appendChild(item);
+    }
+
+    function formatSize(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) {
+            return (bytes / 1024).toFixed(2) + " KB";
+        }
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    async function calculateHash(file) {
+        if (!window.crypto || !window.crypto.subtle) {
+            return "غير متاح في هذا السياق";
+        }
+
+        const buffer = await file.arrayBuffer();
+        const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+
+        return Array.from(new Uint8Array(hashBuffer))
+            .map(byte => byte.toString(16).padStart(2, "0"))
+            .join("");
+    }
+
+    async function detectFileSignature(file) {
+        const bytes = new Uint8Array(
+            await file.slice(0, 8).arrayBuffer()
+        );
+        const starts = (...values) =>
+            values.every((value, index) => bytes[index] === value);
+
+        if (bytes.length >= 5 && starts(0x25, 0x50, 0x44, 0x46, 0x2D)) return "PDF";
+        if (starts(0x50, 0x4B, 0x03, 0x04) ||
+            starts(0x50, 0x4B, 0x05, 0x06) ||
+            starts(0x50, 0x4B, 0x07, 0x08)) return "ZIP / Container";
+        if (starts(0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)) return "PNG";
+        if (starts(0xFF, 0xD8, 0xFF)) return "JPEG";
+        if (starts(0x47, 0x49, 0x46, 0x38)) return "GIF";
+        if (starts(0x7F, 0x45, 0x4C, 0x46)) return "ELF";
+        if (starts(0x4D, 0x5A)) return "Windows PE / DOS";
+        return "غير معروف أو غير مدعوم";
+    }
+
+    async function analyzeFile(file) {
+        results.hidden = false;
+        indicators.replaceChildren();
+
+        summary.textContent = "جارٍ تحليل معلومات الملف...";
+
+        setText("file-name", file.name);
+        setText("file-type", file.type || "غير معروف");
+        setText("file-size", formatSize(file.size));
+        setText(
+            "file-date",
+            file.lastModified
+                ? new Date(file.lastModified).toLocaleString()
+                : "غير متوفر"
+        );
+
+        setText("file-hash", "جارٍ الحساب...");
+
+        const parts = file.name.split(".");
+        const extension = parts.length > 1
+            ? parts.pop().toLowerCase()
+            : "بدون امتداد";
+
+        try {
+            const signature = await detectFileSignature(file);
+            setText("file-signature", signature);
+
+            const expected = {
+                pdf: "PDF",
+                png: "PNG",
+                jpg: "JPEG",
+                jpeg: "JPEG",
+                gif: "GIF",
+                apk: "ZIP / Container",
+                zip: "ZIP / Container",
+                jar: "ZIP / Container",
+                exe: "Windows PE / DOS",
+                dll: "Windows PE / DOS"
+            };
+
+            if (expected[extension] && expected[extension] !== signature) {
+                addIndicator(
+                    "توقيع الملف لا يتطابق مع امتداده الظاهر. تحقق من مصدر الملف.",
+                    "warning"
+                );
+            }
+        } catch {
+            setText("file-signature", "تعذر الفحص");
+            addIndicator("تعذر قراءة توقيع الملف.", "warning");
+        }
+
+        setText("file-extension", extension);
+
+        const executableExtensions = [
+            "apk", "exe", "msi", "bat",
+            "cmd", "sh", "ps1", "jar",
+            "vbs", "scr"
+        ];
+
+        if (executableExtensions.includes(extension)) {
+            addIndicator(
+                "هذا الامتداد قد يمثل ملفًا قابلًا للتنفيذ أو التثبيت. لا تشغّله إذا كان مصدره مجهولًا.",
+                "danger"
+            );
+        }
+
+        if (parts.length > 1) {
+            addIndicator(
+                "اسم الملف يحتوي على عدة نقاط؛ تحقق من الامتداد الحقيقي.",
+                "warning"
+            );
+        }
+
+        if (file.size === 0) {
+            addIndicator("الملف فارغ ولا يحتوي على بيانات.", "warning");
+        }
+
+        if (file.size > 20 * 1024 * 1024) {
+            addIndicator("حجم الملف كبير نسبيًا.", "warning");
+        }
+
+        if (!file.type) {
+            addIndicator(
+                "المتصفح لم يتمكن من تحديد نوع MIME للملف.",
+                "warning"
+            );
+        }
+
+        if (file.size > maxSize) {
+            addIndicator(
+                "تجاوز الملف الحد التعليمي المسموح به وهو 50 MB. لم يتم حساب البصمة.",
+                "warning"
+            );
+            setText("file-hash", "لم يتم الحساب");
+        } else {
+            try {
+                const hash = await calculateHash(file);
+                setText("file-hash", hash);
+            } catch {
+                setText("file-hash", "تعذر حساب البصمة");
+                addIndicator(
+                    "تعذر حساب SHA-256 في المتصفح.",
+                    "warning"
+                );
+            }
+        }
+
+        if (!indicators.children.length) {
+            addIndicator(
+                "لم تظهر مؤشرات ضمن الفحوصات الأساسية.",
+                "safe"
+            );
+        }
+
+        summary.textContent =
+            "اكتمل فحص المعلومات المحلية. هذه النتيجة ليست حكمًا على سلامة الملف.";
+    }
+
+    input.addEventListener("change", async function () {
+        const file = input.files && input.files[0];
+
+        if (!file) return;
+
+        await analyzeFile(file);
+    });
+
+    clearBtn.addEventListener("click", function () {
+        input.value = "";
+        results.hidden = true;
+        indicators.replaceChildren();
+        summary.textContent = "";
+    });
+
+})();
+</script>
+
+{% endblock %}

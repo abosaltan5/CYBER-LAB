@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}CYBER LAB | الصفحة الرئيسية{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <p class="hero-label">CYBERSECURITY & PROGRAMMING ACADEMY</p>
+
+        <h1>
+            مرحباً بك في
+            <span>CYBER LAB</span>
+        </h1>
+
+        <p class="hero-description">
+            تعلّم الأمن السيبراني والبرمجة والتحليل الرقمي
+            من خلال الدروس والتطبيقات والمختبرات التعليمية.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#study-sections" class="primary-button">
+                استكشف الأكاديمية
+            </a>
+
+            <a href="#about" class="secondary-button">
+                اكتشف المزيد
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="study-sections" class="academy-section">
+
+    <div class="section-heading">
+        <p>LEARNING PATHS</p>
+        <h2>أقسام الدراسة</h2>
+        <span>ابدأ رحلتك التعليمية واختر المجال الذي تريد تعلمه.</span>
+    </div>
+
+    <div class="academy-grid">
+
+        <article class="academy-card">
+            <h3>Linux</h3>
+            <p>تعلّم أساسيات نظام لينكس والتعامل مع الملفات والأوامر.</p>
+        </article>
+
+        <article class="academy-card">
+            <h3>Termux</h3>
+            <p>تعرّف على بيئة Termux وأدواتها التعليمية على الهاتف.</p>
+        </article>
+
+        <article class="academy-card">
+            <h3>Python</h3>
+            <p>ابدأ البرمجة وتعلّم كتابة الأكواد وفهم أساسياتها.</p>
+        </article>
+
+        <article class="academy-card">
+            <h3>Networks</h3>
+            <p>تعلّم مبادئ الشبكات والبروتوكولات.</p>
+        </article>
+
+        <article class="academy-card">
+            <h3>Web Security</h3>
+            <p>تعرّف على مفاهيم حماية تطبيقات الويب.</p>
+        </article>
+
+        <article class="academy-card">
+            <h3>Digital Forensics</h3>
+            <p>تعلّم مبادئ التحليل الجنائي الرقمي.</p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<section id="about" class="academy-section about-section">
+
+    <div class="section-heading">
+        <p>ABOUT CYBER LAB</p>
+        <h2>عن الأكاديمية</h2>
+    </div>
+
+    <p>
+        أكاديمية سايبر لاب منصة تعليمية تهدف إلى تقديم محتوى
+        في الأمن السيبراني والبرمجة والتحليل الرقمي،
+        بأسلوب تدريجي يجمع بين الدراسة والتطبيق الآمن.
+    </p>
+
+</section>
+
+{% endblock %}

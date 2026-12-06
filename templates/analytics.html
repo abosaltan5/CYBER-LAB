@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}مركز التحليلات | CYBER LAB{% endblock %}
+
+{% block content %}
+<section class="analytics-page">
+
+    <header class="analytics-header">
+        <div>
+            <span class="analytics-badge">CYBER LAB ANALYTICS</span>
+            <h1>مركز الإحصائيات والتحليلات</h1>
+            <p>نظرة فعلية على تقدمك وأنشطتك التعليمية داخل الأكاديمية.</p>
+        </div>
+        <div class="analytics-status">ANALYTICS CENTER</div>
+    </header>
+
+    <div class="analytics-stats">
+
+        <article class="analytics-stat-card">
+            <span>إجمالي الدروس</span>
+            <strong>{{ total_lessons }}</strong>
+            <small>دروس الأكاديمية</small>
+        </article>
+
+        <article class="analytics-stat-card">
+            <span>الدروس المكتملة</span>
+            <strong>{{ completed_lessons }}</strong>
+            <small>دروس أنهيتها</small>
+        </article>
+
+        <article class="analytics-stat-card">
+            <span>محاولات الاختبارات</span>
+            <strong>{{ quiz_attempts }}</strong>
+            <small>إجمالي المحاولات المسجلة</small>
+        </article>
+
+        <article class="analytics-stat-card">
+            <span>نقاط الخبرة XP</span>
+            <strong>{{ total_xp }}</strong>
+            <small>مجموع نقاطك</small>
+        </article>
+
+    </div>
+
+    <div class="analytics-grid">
+
+        <article class="analytics-panel">
+            <div class="analytics-panel-header">
+                <h2>التقدم التعليمي</h2>
+                <span>LIVE DATA</span>
+            </div>
+
+            <div class="progress-chart">
+                <div class="progress-circle"
+                     style="background: conic-gradient(#00d9ff {{ completion_rate }}%, rgba(255,255,255,0.08) 0);">
+                    <div class="progress-circle-inner">
+                        <strong>{{ completion_rate }}%</strong>
+                        <span>نسبة الإنجاز</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="analytics-note">
+                أكملت {{ completed_lessons }} من أصل {{ total_lessons }} درسًا.
+            </p>
+        </article>
+
+        <article class="analytics-panel">
+            <div class="analytics-panel-header">
+                <h2>مؤشرات الأداء</h2>
+                <span>LIVE DATA</span>
+            </div>
+
+            <div class="activity-chart">
+
+                <div class="activity-row">
+                    <span>إكمال الدروس</span>
+                    <div class="activity-track">
+                        <div class="activity-fill lessons-fill"
+                             style="width: {{ completion_rate }}%;"></div>
+                    </div>
+                    <strong>{{ completion_rate }}%</strong>
+                </div>
+
+                <div class="activity-row">
+                    <span>متوسط الاختبارات</span>
+                    <div class="activity-track">
+                        <div class="activity-fill quizzes-fill"
+                             style="width: {{ average_quiz_score }}%;"></div>
+                    </div>
+                    <strong>{{ average_quiz_score }}%</strong>
+                </div>
+
+            </div>
+
+            <p class="analytics-note">
+                متوسط نتيجة جميع محاولات الاختبارات المسجلة.
+            </p>
+        </article>
+
+    </div>
+
+    <article class="analytics-panel analytics-history">
+        <div class="analytics-panel-header">
+            <h2>ملخص الأداء</h2>
+            <span>USER OVERVIEW</span>
+        </div>
+
+        <div class="analytics-summary">
+            <div>
+                <span>المستوى الحالي</span>
+                <strong>{{ level }}</strong>
+            </div>
+
+            <div>
+                <span>الدروس المتبقية</span>
+                <strong>{{ remaining_lessons }}</strong>
+            </div>
+
+            <div>
+                <span>متوسط الاختبارات</span>
+                <strong>{{ average_quiz_score }}%</strong>
+            </div>
+        </div>
+    </article>
+
+    <footer class="analytics-footer">
+        CYBER LAB ACADEMY — LEARN • PRACTICE • PROGRESS
+    </footer>
+
+</section>
+{% endblock %}

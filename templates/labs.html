@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}المختبرات العملية | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="labs-page">
+
+    <div class="page-heading">
+        <p class="hero-label">PRACTICAL TRAINING</p>
+        <h1>المختبرات العملية</h1>
+        <p>تدرّب على المفاهيم التي تعلمتها داخل بيئات تعليمية آمنة.</p>
+    </div>
+
+    <div class="academy-grid">
+
+        <article class="academy-card">
+            <span class="course-number">01</span>
+            <h2>Linux Lab</h2>
+            <p>تدريبات تعليمية على الملفات والمجلدات والصلاحيات.</p>
+            <span class="course-level">أساسيات النظام</span>
+        </article>
+
+        <article class="academy-card">
+            <span class="course-number">02</span>
+            <h2>Termux Lab</h2>
+            <p>التعرف على أوامر Termux والتدرب عليها خطوة بخطوة.</p>
+            <span class="course-level">مختبر الهاتف</span>
+        </article>
+
+        <article class="academy-card">
+            <span class="course-number">03</span>
+            <h2>Python Lab</h2>
+            <p>كتابة وتجربة أمثلة برمجية تعليمية ضمن بيئة محدودة.</p>
+            <span class="course-level">مختبر البرمجة</span>
+        </article>
+
+        <article class="academy-card">
+            <span class="course-number">04</span>
+            <h2>Network Lab</h2>
+            <p>فهم مفاهيم الشبكات وتحليل أمثلة تدريبية غير متصلة بأنظمة حقيقية.</p>
+            <span class="course-level">مختبر الشبكات</span>
+        </article>
+
+        <article class="academy-card">
+            <span class="course-number">05</span>
+            <h2>APK Analysis Lab</h2>
+            <p>فحص معلومات وخصائص ملفات تطبيقات تجريبية دون تثبيتها أو تشغيلها.</p>
+            <span class="course-level">تحليل التطبيقات</span>
+        </article>
+
+        <article class="academy-card">
+            <span class="course-number">06</span>
+            <h2>Digital Forensics Lab</h2>
+            <p>تدريبات على قراءة بيانات وأدلة رقمية تجريبية.</p>
+            <span class="course-level">التحليل الرقمي</span>
+        </article>
+
+    </div>
+
+    <section class="dashboard-section">
+        <h2>قواعد المختبر</h2>
+
+        <div class="dashboard-card">
+            <ul>
+                <li>استخدم البيانات والملفات التدريبية فقط.</li>
+                <li>لا تنفّذ أوامر عشوائية على خادم الموقع.</li>
+                <li>لا تختبر أنظمة أو حسابات دون تصريح.</li>
+                <li>تُنفّذ التمارين داخل محاكاة تعليمية محدودة.</li>
+            </ul>
+        </div>
+    </section>
+
+</section>
+
+{% endblock %}

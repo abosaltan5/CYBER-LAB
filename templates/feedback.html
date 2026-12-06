@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}مركز الملاحظات | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="feedback-page">
+
+    <header class="feedback-header">
+        <div>
+            <span class="feedback-tag">USER EXPERIENCE</span>
+            <h1>مركز الملاحظات والاقتراحات</h1>
+            <p>شاركنا أفكارك للمساعدة في تطوير أكاديمية CYBER LAB.</p>
+        </div>
+    </header>
+
+    <div class="feedback-stats">
+        <div class="feedback-stat-card">
+            <span>إجمالي الملاحظات</span>
+            <strong id="feedback-total">0</strong>
+        </div>
+
+        <div class="feedback-stat-card">
+            <span>اقتراحات</span>
+            <strong id="feedback-suggestions">0</strong>
+        </div>
+
+        <div class="feedback-stat-card">
+            <span>بلاغات المشاكل</span>
+            <strong id="feedback-issues">0</strong>
+        </div>
+    </div>
+
+    <div class="feedback-grid">
+
+        <div class="feedback-panel">
+            <h2>إرسال ملاحظة جديدة</h2>
+            <p class="feedback-description">
+                اكتب ملاحظتك أو اقتراحك بشكل واضح.
+            </p>
+
+            <form id="feedback-form">
+
+                <div class="feedback-field">
+                    <label for="feedback-type">نوع الملاحظة</label>
+                    <select id="feedback-type" required>
+                        <option value="">اختر النوع</option>
+                        <option value="اقتراح">اقتراح</option>
+                        <option value="مشكلة">الإبلاغ عن مشكلة</option>
+                        <option value="تطوير">فكرة تطوير</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+
+                <div class="feedback-field">
+                    <label for="feedback-title">عنوان الملاحظة</label>
+                    <input
+                        type="text"
+                        id="feedback-title"
+                        maxlength="80"
+                        placeholder="اكتب عنوانًا مختصرًا"
+                        required
+                    >
+                </div>
+
+                <div class="feedback-field">
+                    <label for="feedback-message">التفاصيل</label>
+                    <textarea
+                        id="feedback-message"
+                        rows="6"
+                        maxlength="1000"
+                        placeholder="اكتب تفاصيل ملاحظتك هنا..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="feedback-submit">
+                    إرسال الملاحظة
+                </button>
+
+                <p class="feedback-notice">
+                    تُحفظ هذه الملاحظات محليًا على هذا المتصفح في النسخة التجريبية.
+                    لا تضع كلمات مرور أو بيانات شخصية.
+                </p>
+
+                <div id="feedback-message-status" role="status"></div>
+
+            </form>
+        </div>
+
+        <div class="feedback-panel">
+            <div class="feedback-list-header">
+                <div>
+                    <h2>ملاحظاتي</h2>
+                    <p class="feedback-description">
+                        الملاحظات المحفوظة في هذه النسخة التجريبية.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="feedback-clear"
+                    class="feedback-clear"
+                >
+                    حذف الكل
+                </button>
+            </div>
+
+            <div id="feedback-list" class="feedback-list">
+                <div class="feedback-empty">
+                    لا توجد ملاحظات حتى الآن.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="feedback-footer">
+        CYBER LAB — FEEDBACK CENTER
+    </footer>
+
+</section>
+
+<script>
+(function () {
+    const storageKey = "cyber_lab_feedback";
+
+    const form = document.getElementById("feedback-form");
+    const list = document.getElementById("feedback-list");
+    const status = document.getElementById("feedback-message-status");
+
+    const total = document.getElementById("feedback-total");
+    const suggestions = document.getElementById("feedback-suggestions");
+    const issues = document.getElementById("feedback-issues");
+
+    const typeInput = document.getElementById("feedback-type");
+    const titleInput = document.getElementById("feedback-title");
+    const messageInput = document.getElementById("feedback-message");
+
+    function loadFeedback() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem(storageKey) || "[]"
+            );
+
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveFeedback(data) {
+        localStorage.setItem(storageKey, JSON.stringify(data));
+    }
+
+    function updateStats(data) {
+        total.textContent = data.length;
+
+        suggestions.textContent = data.filter(
+            item => item.type === "اقتراح" || item.type === "تطوير"
+        ).length;
+
+        issues.textContent = data.filter(
+            item => item.type === "مشكلة"
+        ).length;
+    }
+
+    function renderFeedback() {
+        const data = loadFeedback();
+
+        list.replaceChildren();
+        updateStats(data);
+
+        if (data.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "feedback-empty";
+            empty.textContent = "لا توجد ملاحظات حتى الآن.";
+            list.appendChild(empty);
+            return;
+        }
+
+        data.slice().reverse().forEach(item => {
+            const card = document.createElement("article");
+            card.className = "feedback-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = item.title;
+
+            const type = document.createElement("span");
+            type.className = "feedback-type";
+            type.textContent = item.type;
+
+            const message = document.createElement("p");
+            message.textContent = item.message;
+
+            const date = document.createElement("small");
+            date.textContent = item.date;
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "feedback-delete";
+            remove.textContent = "حذف";
+
+            remove.addEventListener("click", function () {
+                const updated = loadFeedback().filter(
+                    entry => entry.id !== item.id
+                );
+
+                saveFeedback(updated);
+                renderFeedback();
+            });
+
+            card.append(
+                heading,
+                type,
+                message,
+                date,
+                remove
+            );
+
+            list.appendChild(card);
+        });
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const type = typeInput.value;
+        const title = titleInput.value.trim();
+        const message = messageInput.value.trim();
+
+        if (!type || !title || !message) {
+            status.textContent = "يرجى تعبئة جميع الحقول.";
+            return;
+        }
+
+        const data = loadFeedback();
+
+        data.push({
+            id: Date.now().toString(),
+            type: type,
+            title: title,
+            message: message,
+            date: new Date().toLocaleString()
+        });
+
+        try {
+            saveFeedback(data);
+        } catch {
+            status.textContent = "تعذر حفظ الملاحظة في المتصفح.";
+            return;
+        }
+
+        form.reset();
+        status.textContent = "تم حفظ الملاحظة بنجاح.";
+        renderFeedback();
+    });
+
+    document.getElementById("feedback-clear")
+        .addEventListener("click", function () {
+            if (!confirm("هل تريد حذف جميع الملاحظات؟")) {
+                return;
+            }
+
+            localStorage.removeItem(storageKey);
+            status.textContent = "تم حذف الملاحظات.";
+            renderFeedback();
+        });
+
+    renderFeedback();
+})();
+</script>
+
+{% endblock %}

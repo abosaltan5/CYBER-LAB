@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}الملف الشخصي | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <div class="profile-header">
+        <div>
+            <span class="profile-label">CYBER LAB ACCOUNT</span>
+            <h1>الملف الشخصي</h1>
+            <p>إدارة معلومات حسابك ومتابعة إنجازاتك التعليمية.</p>
+        </div>
+        <div class="profile-icon">♙</div>
+    </div>
+
+    <div class="profile-main-card">
+
+        <div class="profile-avatar">
+            {{ (profile.username|default('U'))[0]|upper }}
+        </div>
+
+        <div class="profile-identity">
+            <h2>{{ profile.username|default('مستخدم CYBER LAB') }}</h2>
+            <p>{{ profile.email|default('البريد الإلكتروني غير متوفر') }}</p>
+            <span class="profile-status">● حساب متعلم</span>
+        </div>
+
+    </div>
+
+    <div class="profile-section-title">
+        <h2>إحصائيات الحساب</h2>
+        <span>YOUR PROGRESS</span>
+    </div>
+
+    <div class="profile-stats">
+
+        <div class="profile-stat-card">
+            <span class="stat-icon">⚡</span>
+            <strong>{{ stats.total_xp|default(0) }}</strong>
+            <p>نقاط الخبرة</p>
+        </div>
+
+        <div class="profile-stat-card">
+            <span class="stat-icon">◆</span>
+            <strong>{{ stats.level|default(1) }}</strong>
+            <p>المستوى الحالي</p>
+        </div>
+
+        <div class="profile-stat-card">
+            <span class="stat-icon">✓</span>
+            <strong>{{ stats.completed_lessons|default(0) }}</strong>
+            <p>الدروس المكتملة</p>
+        </div>
+
+        <div class="profile-stat-card">
+            <span class="stat-icon">🏆</span>
+            <strong>{{ stats.certificates_count|default(0) }}</strong>
+            <p>الشهادات</p>
+        </div>
+
+    </div>
+
+    <div class="profile-section-title">
+        <h2>معلومات الحساب</h2>
+        <span>ACCOUNT INFORMATION</span>
+    </div>
+
+    <div class="profile-info-card">
+
+        <div class="profile-info-row">
+            <span>اسم المستخدم</span>
+            <strong>{{ profile.username|default('غير متوفر') }}</strong>
+        </div>
+
+        <div class="profile-info-row">
+            <span>البريد الإلكتروني</span>
+            <strong>{{ profile.email|default('غير متوفر') }}</strong>
+        </div>
+
+        <div class="profile-info-row">
+            <span>تاريخ إنشاء الحساب</span>
+            <strong>{{ profile.created_at|default('غير متوفر') }}</strong>
+        </div>
+
+        <div class="profile-info-row">
+            <span>حالة الحساب</span>
+            <strong class="account-active">نشط</strong>
+        </div>
+
+    </div>
+
+    <div class="profile-footer">
+        <span>CYBER LAB ACADEMY</span>
+        <p>استمر في التعلم، فكل خطوة تقرّبك من الاحتراف.</p>
+    </div>
+
+</section>
+
+{% endblock %}

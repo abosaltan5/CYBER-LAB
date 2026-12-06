@@ -1,0 +1,276 @@
+
+{% extends "base.html" %}
+
+{% block title %}مخطط الدراسة | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="planner-page">
+
+    <header class="planner-header">
+        <span class="planner-tag">LEARNING MANAGEMENT</span>
+        <h1>مخطط الدراسة</h1>
+        <p>نظّم مهامك التعليمية وتابع تقدمك في CYBER LAB.</p>
+    </header>
+
+    <div class="planner-stats">
+        <div class="planner-stat">
+            <span>إجمالي المهام</span>
+            <strong id="planner-total">0</strong>
+        </div>
+        <div class="planner-stat">
+            <span>المهام المكتملة</span>
+            <strong id="planner-completed">0</strong>
+        </div>
+        <div class="planner-stat">
+            <span>المهام المتبقية</span>
+            <strong id="planner-remaining">0</strong>
+        </div>
+    </div>
+
+    <div class="planner-progress-panel">
+        <div class="planner-progress-heading">
+            <h2>التقدم الدراسي</h2>
+            <strong id="planner-percentage">0%</strong>
+        </div>
+        <div class="planner-progress-track">
+            <div id="planner-progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="planner-grid">
+
+        <div class="planner-panel">
+            <h2>إضافة مهمة دراسية</h2>
+
+            <form id="planner-form">
+
+                <div class="planner-field">
+                    <label for="planner-title">عنوان المهمة</label>
+                    <input
+                        id="planner-title"
+                        type="text"
+                        maxlength="100"
+                        placeholder="مثال: دراسة أساسيات Linux"
+                        required
+                    >
+                </div>
+
+                <div class="planner-field">
+                    <label for="planner-category">التصنيف</label>
+                    <select id="planner-category" required>
+                        <option value="">اختر التصنيف</option>
+                        <option value="Linux">Linux</option>
+                        <option value="Python">Python</option>
+                        <option value="Networking">الشبكات</option>
+                        <option value="Security">الأمن السيبراني</option>
+                        <option value="Other">أخرى</option>
+                    </select>
+                </div>
+
+                <div class="planner-field">
+                    <label for="planner-date">تاريخ المهمة</label>
+                    <input id="planner-date" type="date" required>
+                </div>
+
+                <button type="submit" class="planner-submit">
+                    إضافة المهمة
+                </button>
+
+                <p id="planner-status" role="status"></p>
+
+            </form>
+        </div>
+
+        <div class="planner-panel">
+            <div class="planner-list-heading">
+                <h2>قائمة المهام</h2>
+                <select id="planner-filter">
+                    <option value="all">جميع المهام</option>
+                    <option value="pending">غير المكتملة</option>
+                    <option value="completed">المكتملة</option>
+                </select>
+            </div>
+
+            <div id="planner-list" class="planner-list">
+                <div class="planner-empty">
+                    لا توجد مهام دراسية حتى الآن.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="planner-footer">
+        CYBER LAB — STUDY PLANNER
+    </footer>
+
+</section>
+
+<script>
+(function () {
+    const storageKey = "cyber_lab_study_planner";
+
+    const form = document.getElementById("planner-form");
+    const list = document.getElementById("planner-list");
+    const filter = document.getElementById("planner-filter");
+    const status = document.getElementById("planner-status");
+
+    const titleInput = document.getElementById("planner-title");
+    const categoryInput = document.getElementById("planner-category");
+    const dateInput = document.getElementById("planner-date");
+
+    function loadTasks() {
+        try {
+            const tasks = JSON.parse(
+                localStorage.getItem(storageKey) || "[]"
+            );
+            return Array.isArray(tasks) ? tasks : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveTasks(tasks) {
+        localStorage.setItem(storageKey, JSON.stringify(tasks));
+    }
+
+    function updateStats(tasks) {
+        const completed = tasks.filter(task => task.completed).length;
+        const remaining = tasks.length - completed;
+
+        const percentage = tasks.length
+            ? Math.round((completed / tasks.length) * 100)
+            : 0;
+
+        document.getElementById("planner-total").textContent = tasks.length;
+        document.getElementById("planner-completed").textContent = completed;
+        document.getElementById("planner-remaining").textContent = remaining;
+        document.getElementById("planner-percentage").textContent =
+            percentage + "%";
+
+        document.getElementById("planner-progress-bar").style.width =
+            percentage + "%";
+    }
+
+    function renderTasks() {
+        const tasks = loadTasks();
+        const selectedFilter = filter.value;
+
+        updateStats(tasks);
+        list.replaceChildren();
+
+        const visibleTasks = tasks.filter(task => {
+            if (selectedFilter === "pending") return !task.completed;
+            if (selectedFilter === "completed") return task.completed;
+            return true;
+        });
+
+        if (visibleTasks.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "planner-empty";
+            empty.textContent = "لا توجد مهام في هذا التصنيف.";
+            list.appendChild(empty);
+            return;
+        }
+
+        visibleTasks.slice().reverse().forEach(task => {
+            const card = document.createElement("article");
+            card.className = "planner-task";
+
+            if (task.completed) {
+                card.classList.add("is-completed");
+            }
+
+            const heading = document.createElement("h3");
+            heading.textContent = task.title;
+
+            const category = document.createElement("span");
+            category.className = "planner-category";
+            category.textContent = task.category;
+
+            const date = document.createElement("small");
+            date.textContent = "التاريخ: " + task.date;
+
+            const actions = document.createElement("div");
+            actions.className = "planner-actions";
+
+            const completeButton = document.createElement("button");
+            completeButton.type = "button";
+            completeButton.textContent = task.completed
+                ? "إلغاء الإنجاز"
+                : "تم الإنجاز";
+
+            completeButton.addEventListener("click", function () {
+                const updated = loadTasks().map(item => {
+                    if (item.id === task.id) {
+                        item.completed = !item.completed;
+                    }
+                    return item;
+                });
+
+                saveTasks(updated);
+                renderTasks();
+            });
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "planner-delete";
+            deleteButton.textContent = "حذف";
+
+            deleteButton.addEventListener("click", function () {
+                const updated = loadTasks().filter(
+                    item => item.id !== task.id
+                );
+
+                saveTasks(updated);
+                renderTasks();
+            });
+
+            actions.append(completeButton, deleteButton);
+            card.append(heading, category, date, actions);
+            list.appendChild(card);
+        });
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const title = titleInput.value.trim();
+        const category = categoryInput.value;
+        const date = dateInput.value;
+
+        if (!title || !category || !date) {
+            status.textContent = "يرجى تعبئة جميع الحقول.";
+            return;
+        }
+
+        const tasks = loadTasks();
+
+        tasks.push({
+            id: Date.now().toString(),
+            title: title,
+            category: category,
+            date: date,
+            completed: false
+        });
+
+        try {
+            saveTasks(tasks);
+        } catch {
+            status.textContent = "تعذر حفظ المهمة في المتصفح.";
+            return;
+        }
+
+        form.reset();
+        status.textContent = "تمت إضافة المهمة بنجاح.";
+        renderTasks();
+    });
+
+    filter.addEventListener("change", renderTasks);
+
+    renderTasks();
+})();
+</script>
+
+{% endblock %}

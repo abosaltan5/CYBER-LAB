@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <h1>تسجيل الدخول</h1>
+            <p>مرحباً بعودتك إلى أكاديمية CYBER LAB</p>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token }}"
+            >
+
+            <div class="form-group">
+                <label for="username">اسم المستخدم أو البريد الإلكتروني</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="أدخل اسم المستخدم"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="أدخل كلمة المرور"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-button auth-button">
+                تسجيل الدخول
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>
+                ليس لديك حساب؟
+                <a href="{{ url_for('register') }}">إنشاء حساب جديد</a>
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

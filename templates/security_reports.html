@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}التقارير الأمنية | CYBER LAB{% endblock %}
+
+{% block content %}
+<section class="reports-page">
+
+    <header class="reports-header">
+        <h1>مركز التقارير الأمنية</h1>
+        <p>سجّل الملاحظات والحوادث الأمنية لأغراض تعليمية.</p>
+    </header>
+
+    <div class="reports-stats">
+        <div class="report-card">
+            <h3>تقاريرك المحفوظة</h3>
+            <p id="reports-count">0</p>
+        </div>
+    </div>
+
+    <form class="report-form" id="report-form">
+        <h2>إنشاء تقرير جديد</h2>
+
+        <div class="report-field">
+            <label for="report-title">عنوان التقرير</label>
+            <input id="report-title" type="text" maxlength="100"
+                   placeholder="مثال: رسالة تصيّد مشبوهة" required>
+        </div>
+
+        <div class="report-field">
+            <label for="report-type">نوع الحادث</label>
+            <select id="report-type" required>
+                <option value="phishing">تصيّد إلكتروني</option>
+                <option value="suspicious-file">ملف مشبوه</option>
+                <option value="account">أمان الحسابات</option>
+                <option value="network">الشبكة</option>
+                <option value="other">أخرى</option>
+            </select>
+        </div>
+
+        <div class="report-field">
+            <label for="report-severity">مستوى الخطورة</label>
+            <select id="report-severity" required>
+                <option value="low">منخفض</option>
+                <option value="medium">متوسط</option>
+                <option value="high">مرتفع</option>
+            </select>
+        </div>
+
+        <div class="report-field">
+            <label for="report-description">وصف الحادث</label>
+            <textarea id="report-description" rows="5"
+                      maxlength="2000" required
+                      placeholder="اكتب وصفاً تعليمياً مختصراً..."></textarea>
+        </div>
+
+        <div class="report-field">
+            <label for="report-prevention">إجراء وقائي مقترح</label>
+            <textarea id="report-prevention" rows="3"
+                      maxlength="1000"
+                      placeholder="كيف يمكن الوقاية من هذه المشكلة؟"></textarea>
+        </div>
+
+        <button type="submit">حفظ التقرير</button>
+    </form>
+
+    <section class="reports-list">
+        <h2>التقارير المحفوظة</h2>
+        <div id="reports-container"></div>
+        <p class="reports-empty" id="reports-empty">
+            لا توجد تقارير محفوظة حتى الآن.
+        </p>
+    </section>
+
+    <p class="report-notice">
+        تُحفظ التقارير محلياً في متصفحك فقط، ولا تُرسل إلى الخادم.
+        لا تكتب كلمات مرور أو معلومات شخصية أو بيانات حساسة.
+    </p>
+
+</section>
+
+<script>
+(() => {
+    const storageKey = "cyber_lab_educational_reports";
+    const form = document.getElementById("report-form");
+    const container = document.getElementById("reports-container");
+    const emptyMessage = document.getElementById("reports-empty");
+    const count = document.getElementById("reports-count");
+
+    let reports = [];
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        reports = Array.isArray(saved) ? saved.slice(0, 100) : [];
+    } catch {
+        reports = [];
+    }
+
+    function renderReports() {
+        container.replaceChildren();
+        count.textContent = String(reports.length);
+        emptyMessage.hidden = reports.length > 0;
+
+        reports.forEach((report, index) => {
+            const card = document.createElement("article");
+            card.className = "report-card";
+
+            const title = document.createElement("h3");
+            title.textContent = report.title;
+
+            const details = document.createElement("p");
+            details.textContent =
+                `النوع: ${report.type} | الخطورة: ${report.severity}`;
+
+            const description = document.createElement("p");
+            description.textContent = report.description;
+
+            const prevention = document.createElement("p");
+            prevention.textContent =
+                `الإجراء الوقائي: ${report.prevention || "غير محدد"}`;
+
+            const date = document.createElement("small");
+            date.textContent = report.date;
+
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.className = "report-delete";
+            removeButton.textContent = "حذف التقرير";
+
+            removeButton.addEventListener("click", () => {
+                reports.splice(index, 1);
+                saveReports();
+            });
+
+            card.append(title, details, description, prevention, date, removeButton);
+            container.appendChild(card);
+        });
+    }
+
+    function saveReports() {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(reports));
+            renderReports();
+        } catch {
+            alert("تعذر حفظ التقرير في مساحة التخزين المحلية.");
+        }
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (reports.length >= 100) {
+            alert("وصلت إلى الحد الأقصى وهو 100 تقرير.");
+            return;
+        }
+
+        const report = {
+            title: document.getElementById("report-title").value.trim(),
+            type: document.getElementById("report-type").value,
+            severity: document.getElementById("report-severity").value,
+            description: document.getElementById("report-description").value.trim(),
+            prevention: document.getElementById("report-prevention").value.trim(),
+            date: new Date().toLocaleString()
+        };
+
+        if (!report.title || !report.description) return;
+
+        reports.unshift(report);
+        saveReports();
+        form.reset();
+    });
+
+    renderReports();
+})();
+</script>
+{% endblock %}

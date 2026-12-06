@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block title %}الاختبارات | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="quizzes-page">
+
+    <div class="page-heading">
+        <p class="hero-label">TEST YOUR KNOWLEDGE</p>
+        <h1>الاختبارات التقنية</h1>
+        <p>
+            اختبر معلوماتك في الأمن السيبراني والبرمجة،
+            وتابع تطور مستواك التعليمي.
+        </p>
+    </div>
+
+    <div class="quiz-grid">
+
+        {% for key, quiz in quizzes.items() %}
+
+        <article class="quiz-card">
+
+            <div class="quiz-card-icon">
+                <span>✦</span>
+            </div>
+
+            <h2>
+                {{ quiz.title_ar }}
+            </h2>
+
+            <p>
+                اختبر فهمك للمفاهيم والمعلومات التي تعلمتها.
+            </p>
+
+            <div class="quiz-meta">
+                <span>
+                    عدد الأسئلة:
+                    {{ quiz.questions|length }}
+                </span>
+            </div>
+
+            <a
+                href="{{ url_for('quiz_detail', quiz_key=key) }}"
+                class="btn"
+            >
+                ابدأ الاختبار
+            </a>
+
+        </article>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h2>لا توجد اختبارات متاحة حاليًا</h2>
+            <p>ستتم إضافة اختبارات جديدة قريبًا.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

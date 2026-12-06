@@ -1,0 +1,29 @@
+project: CYBER-LAB-v2
+
+sections:
+  - name: setup
+    description: تجهيز هيكل المشروع والملفات الأساسية
+
+  - name: database
+    description: إنشاء قاعدة البيانات ونظام المستخدمين
+
+  - name: backend
+    description: برمجة وظائف الموقع باستخدام Python وFlask
+
+  - name: frontend
+    description: تصميم الواجهات باستخدام HTML وCSS وJavaScript
+
+  - name: education
+    description: إنشاء الدروس والمختبرات التعليمية
+
+  - name: quiz
+    description: نظام الاختبارات والنقاط والمستويات
+
+  - name: security
+    description: حماية الموقع وفحص الثغرات
+
+  - name: testing
+    description: اختبار الموقع وإصلاح الأخطاء
+
+  - name: final
+    description: تجهيز النسخة النهائية

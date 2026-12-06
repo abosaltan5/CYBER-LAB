@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | CYBER LAB{% endblock %}
+
+{% block content %}
+{% set lang = session.get("language", "ar") %}
+{% set is_ar = lang != "en" %}
+
+<section class="lesson-page">
+
+    <div class="page-heading">
+        <p class="hero-label">CYBER LAB ACADEMY</p>
+        <h1>{{ title }}</h1>
+        <p>{{ description }}</p>
+    </div>
+
+    <article class="lesson-content">
+        <h2>{{ "شرح الدرس" if is_ar else "Lesson Overview" }}</h2>
+        <p>{{ content }}</p>
+    </article>
+
+    {% set steps = lesson.get("steps_ar" if is_ar else "steps_en", []) %}
+    {% if steps %}
+    <section class="lesson-section">
+        <h2>{{ "خطوات التعلم" if is_ar else "Learning Steps" }}</h2>
+        <ol class="lesson-steps">
+            {% for step in steps %}
+            <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+    </section>
+    {% endif %}
+
+    {% if lesson.get("commands") %}
+    <section class="lesson-section">
+        <h2>{{ "تطبيق عملي - أوامر Termux" if is_ar else "Practical Lab - Termux Commands" }}</h2>
+
+        <p>
+            {{ "افتح Termux ونفّذ الأوامر التالية واحدًا تلو الآخر." if is_ar else "Open Termux and run these commands one at a time." }}
+        </p>
+
+        {% for command in lesson.get("commands", []) %}
+        <article class="lesson-command">
+            <h3>{{ command.get("label_ar" if is_ar else "label_en", "") }}</h3>
+
+            <div class="lesson-command-code" dir="ltr">
+                <code>{{ command.get("code", "") }}</code>
+                <button type="button"
+                        class="btn lesson-copy-btn"
+                        data-copy="{{ command.get('code', '') }}">
+                    {{ "نسخ الأمر" if is_ar else "Copy Command" }}
+                </button>
+            </div>
+
+            <p>{{ command.get("output_ar" if is_ar else "output_en", "") }}</p>
+        </article>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% set exercise = lesson.get("exercise_ar" if is_ar else "exercise_en", "") %}
+    {% if exercise %}
+    <section class="lesson-section lesson-exercise">
+        <h2>{{ "التمرين العملي" if is_ar else "Practical Exercise" }}</h2>
+        <p>{{ exercise }}</p>
+
+        {% set expected = lesson.get("expected_output_ar" if is_ar else "expected_output_en", "") %}
+        {% if expected %}
+        <div class="lesson-expected">
+            <h3>{{ "النتيجة المتوقعة" if is_ar else "Expected Result" }}</h3>
+            <p>{{ expected }}</p>
+        </div>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <div class="lesson-actions">
+
+        {% if session.get("user_id") %}
+        <a href="{{ url_for('lesson_quiz', course_key=course_key, lesson_id=lesson.id) }}" class="btn">
+            {{ "إكمال الدرس" if is_ar else "Complete Lesson" }}
+        </a>
+        {% else %}
+        <p>{{ "سجّل الدخول لتسجيل تقدمك في الدروس." if is_ar else "Log in to save your lesson progress." }}</p>
+        {% endif %}
+
+        <a href="{{ url_for('courses') }}" class="btn">
+            {{ "العودة إلى الدورات" if is_ar else "Back to Courses" }}
+        </a>
+
+    </div>
+
+</section>
+
+<script>
+document.querySelectorAll(".lesson-copy-btn").forEach(function(button) {
+    button.addEventListener("click", async function() {
+        const command = button.dataset.copy;
+
+        try {
+            await navigator.clipboard.writeText(command);
+            const original = button.textContent;
+            button.textContent = "{{ 'تم النسخ' if is_ar else 'Copied' }}";
+            setTimeout(function() {
+                button.textContent = original;
+            }, 1500);
+        } catch (error) {
+            button.textContent = "{{ 'تعذّر النسخ' if is_ar else 'Copy failed' }}";
+        }
+    });
+});
+</script>
+{% endblock %}

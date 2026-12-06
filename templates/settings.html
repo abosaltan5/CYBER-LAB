@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}الإعدادات | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="settings-page">
+
+    <div class="settings-header">
+        <div>
+            <span class="settings-label">CYBER LAB CONTROL CENTER</span>
+            <h1>الإعدادات</h1>
+            <p>إدارة تفضيلاتك وإعدادات حسابك داخل الأكاديمية.</p>
+        </div>
+
+        <div class="settings-header-icon">⚙</div>
+    </div>
+
+    <!-- إعدادات الواجهة -->
+
+    <div class="settings-section">
+        <div class="settings-section-heading">
+            <h2>إعدادات الواجهة</h2>
+            <span>INTERFACE</span>
+        </div>
+
+        <div class="settings-card">
+
+            <div class="settings-item">
+                <div class="settings-item-icon">◐</div>
+                <div class="settings-item-content">
+                    <h3>المظهر</h3>
+                    <p>واجهة الأكاديمية بتصميم داكن تقني.</p>
+                </div>
+                <span class="settings-value">Dark Mode</span>
+            </div>
+
+            <div class="settings-item">
+                <div class="settings-item-icon">文</div>
+                <div class="settings-item-content">
+                    <h3>لغة الأكاديمية</h3>
+                    <p>اللغة المستخدمة في عرض محتوى الأكاديمية.</p>
+                </div>
+                <div class="settings-value">
+                    <a href="?lang=ar" {% if session.get('language', 'ar') == 'ar' %}aria-current="true"{% endif %}>العربية</a>
+                    |
+                    <a href="?lang=en" {% if session.get('language', 'ar') == 'en' %}aria-current="true"{% endif %}>English</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- إعدادات الحساب -->
+
+    <div class="settings-section">
+        <div class="settings-section-heading">
+            <h2>إعدادات الحساب</h2>
+            <span>ACCOUNT</span>
+        </div>
+
+        <div class="settings-card">
+
+            <div class="settings-item">
+                <div class="settings-item-icon">♙</div>
+                <div class="settings-item-content">
+                    <h3>اسم المستخدم</h3>
+                    <p>الاسم المرتبط بحسابك.</p>
+                </div>
+                <span class="settings-value">
+                    {{ session.get('username', 'غير متوفر') }}
+                </span>
+            </div>
+
+            <div class="settings-item">
+                <div class="settings-item-icon">▣</div>
+                <div class="settings-item-content">
+                    <h3>حالة الجلسة</h3>
+                    <p>حالة تسجيل الدخول الحالية.</p>
+                </div>
+                <span class="settings-status">نشطة</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- الأمان والخصوصية -->
+
+    <div class="settings-section">
+        <div class="settings-section-heading">
+            <h2>الأمان والخصوصية</h2>
+            <span>SECURITY</span>
+        </div>
+
+        <div class="settings-card">
+
+            <div class="settings-item">
+                <div class="settings-item-icon">⛨</div>
+                <div class="settings-item-content">
+                    <h3>حماية الحساب</h3>
+                    <p>حافظ على سرية كلمة المرور الخاصة بك.</p>
+                </div>
+                <span class="settings-status">مهم</span>
+            </div>
+
+            <div class="settings-item">
+                <div class="settings-item-icon">🔒</div>
+                <div class="settings-item-content">
+                    <h3>الخصوصية</h3>
+                    <p>لا تشارك بيانات تسجيل الدخول مع أي شخص.</p>
+                </div>
+                <span class="settings-status">محمي</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="settings-notice">
+        <span>ⓘ</span>
+        <p>
+            بعض خيارات الإعدادات ستصبح قابلة للتعديل عند اكتمال
+            مرحلة الربط والتكامل النهائي للأكاديمية.
+        </p>
+    </div>
+
+    <div class="settings-footer">
+        <span>CYBER LAB ACADEMY</span>
+        <p>SECURE YOUR KNOWLEDGE. PROTECT YOUR DIGITAL WORLD.</p>
+    </div>
+
+</section>
+
+{% endblock %}

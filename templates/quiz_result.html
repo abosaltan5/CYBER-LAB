@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}نتيجة الاختبار | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="quiz-result-page">
+
+    <div class="page-heading">
+        <p class="hero-label">CYBER LAB ACADEMY</p>
+        <h1>نتيجة الاختبار</h1>
+        <p>{{ quiz_title }}</p>
+    </div>
+
+    <div class="result-card">
+        <h2>نتيجتك</h2>
+
+        <div class="result-score">
+            {{ score }} / {{ total }}
+        </div>
+
+        <p>
+            {% if total > 0 %}
+                نسبة الإجابات الصحيحة:
+                {{ ((score / total) * 100)|round|int }}%
+            {% else %}
+                لا توجد أسئلة في هذا الاختبار.
+            {% endif %}
+        </p>
+
+        {% if total > 0 and score == total %}
+            <h3>ممتاز! أجبت عن جميع الأسئلة بشكل صحيح.</h3>
+        {% elif score > 0 %}
+            <h3>أحسنت، واصل التعلم والتدريب.</h3>
+        {% else %}
+            <h3>لا بأس، راجع الدرس وحاول مرة أخرى.</h3>
+        {% endif %}
+    </div>
+
+    <div class="result-details">
+
+        <h2>مراجعة الإجابات</h2>
+
+        {% for item in results %}
+
+        <article class="quiz-question">
+
+            <h3>
+                السؤال {{ loop.index }}
+            </h3>
+
+            <p>{{ item.question }}</p>
+
+            <p>
+                إجابتك:
+                <strong>{{ item.selected_text }}</strong>
+            </p>
+
+            <p>
+                الإجابة الصحيحة:
+                <strong>{{ item.correct_text }}</strong>
+            </p>
+
+            <p>
+                {% if item.is_correct %}
+                    <span class="correct-answer">إجابة صحيحة</span>
+                {% else %}
+                    <span class="wrong-answer">إجابة غير صحيحة</span>
+                {% endif %}
+            </p>
+
+            {% if item.explanation %}
+            <div class="answer-explanation">
+                <strong>التوضيح:</strong>
+                <p>{{ item.explanation }}</p>
+            </div>
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="lesson-actions">
+        <a href="{{ url_for('quizzes') }}" class="btn">
+            العودة إلى الاختبارات
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

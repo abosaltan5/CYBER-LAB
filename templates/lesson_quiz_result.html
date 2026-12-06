@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ quiz_title }} | CYBER LAB{% endblock %}
+
+{% block content %}
+<section class="quiz-page">
+    <div class="page-heading">
+        <p class="hero-label">CYBER LAB - QUIZ RESULTS</p>
+        <h1>{{ "نتيجة الاختبار" if is_ar else "Quiz Results" }}</h1>
+        <h2>{{ score }} / {{ total }}</h2>
+
+        {% if passed %}
+        <p>{{ "ممتاز! اجتزت الاختبار بنجاح وأكملت الدرس." if is_ar else "Excellent! You passed and completed the lesson." }}</p>
+        {% else %}
+        <p>{{ "لم تجتز الاختبار. تحتاج إلى 4 إجابات صحيحة من 5. حاول مرة أخرى." if is_ar else "You did not pass. You need 4 correct answers out of 5. Try again." }}</p>
+        {% endif %}
+    </div>
+
+    {% for item in results %}
+    <article class="quiz-question">
+        <h3>{{ item.question }}</h3>
+        <p>{{ "إجابتك:" if is_ar else "Your answer:" }} {{ item.selected_text }}</p>
+        <p>{{ "الإجابة الصحيحة:" if is_ar else "Correct answer:" }} {{ item.correct_text }}</p>
+        <p>{{ item.explanation }}</p>
+        <strong>
+            {{ ("إجابة صحيحة" if is_ar else "Correct") if item.is_correct else ("إجابة غير صحيحة" if is_ar else "Incorrect") }}
+        </strong>
+    </article>
+    {% endfor %}
+
+    <div class="lesson-actions">
+        {% if passed %}
+        <a class="btn" href="{{ url_for('lesson_detail', course_key=course_key, lesson_id=lesson_id) }}">
+            {{ "العودة إلى الدرس" if is_ar else "Back to Lesson" }}
+        </a>
+        {% else %}
+        <a class="btn quiz-retry-btn" href="{{ url_for('lesson_quiz', course_key=course_key, lesson_id=lesson_id) }}">
+            {{ "إعادة المحاولة" if is_ar else "Try Again" }}
+        </a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

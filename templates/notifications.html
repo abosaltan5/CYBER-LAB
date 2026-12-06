@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}الإشعارات | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="notifications-page">
+
+    <div class="notifications-header">
+        <div>
+            <span class="notifications-label">CYBER LAB ALERT CENTER</span>
+            <h1>الإشعارات</h1>
+            <p>تابع آخر التنبيهات والتحديثات المتعلقة بتقدمك داخل الأكاديمية.</p>
+        </div>
+
+        <div class="notifications-header-icon">♢</div>
+    </div>
+
+    <div class="notifications-summary">
+        <div>
+            <strong>مركز التنبيهات</strong>
+            <p>ستظهر هنا إشعارات حسابك وإنجازاتك.</p>
+        </div>
+        <span class="notifications-counter">0 جديد</span>
+    </div>
+
+    <div class="notifications-list">
+
+        <div class="notification-item">
+            <div class="notification-icon">⚡</div>
+            <div class="notification-content">
+                <h3>نقاط الخبرة</h3>
+                <p>ستظهر هنا التحديثات المتعلقة بنقاط الخبرة التي تحصل عليها.</p>
+                <span>تحديثات التقدم</span>
+            </div>
+            <span class="notification-dot"></span>
+        </div>
+
+        <div class="notification-item">
+            <div class="notification-icon">✓</div>
+            <div class="notification-content">
+                <h3>إكمال الدروس</h3>
+                <p>ستظهر هنا تنبيهات إكمال الدروس التعليمية.</p>
+                <span>الإنجازات التعليمية</span>
+            </div>
+            <span class="notification-dot"></span>
+        </div>
+
+        <div class="notification-item">
+            <div class="notification-icon">🏆</div>
+            <div class="notification-content">
+                <h3>الشهادات</h3>
+                <p>ستظهر هنا إشعارات الحصول على الشهادات الجديدة.</p>
+                <span>الشهادات والجوائز</span>
+            </div>
+            <span class="notification-dot"></span>
+        </div>
+
+        <div class="notification-item">
+            <div class="notification-icon">🛡</div>
+            <div class="notification-content">
+                <h3>تحديثات الأمان</h3>
+                <p>ستظهر هنا التنبيهات المتعلقة بأمان الأكاديمية وحسابك.</p>
+                <span>الأمان والحماية</span>
+            </div>
+            <span class="notification-dot"></span>
+        </div>
+
+    </div>
+
+    <div class="notifications-empty">
+        <div class="empty-icon">◇</div>
+        <h2>لا توجد إشعارات جديدة</h2>
+        <p>سيتم عرض الإشعارات الفعلية هنا بعد اكتمال مرحلة الربط.</p>
+    </div>
+
+    <div class="notifications-footer">
+        <span>CYBER LAB ACADEMY</span>
+        <p>STAY INFORMED. STAY SECURE.</p>
+    </div>
+
+</section>
+
+{% endblock %}

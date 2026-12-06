@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="dashboard-welcome">
+        <p class="hero-label">STUDENT DASHBOARD</p>
+        <h1>مرحباً بك في مختبرك التعليمي</h1>
+        <p>تابع تقدمك، واستكمل دروسك، وطوّر مهاراتك.</p>
+    </div>
+
+    <div class="dashboard-stats">
+
+        <article class="stat-card">
+            <span>الدروس المكتملة</span>
+            <strong>{{ completed_lessons|default(0) }}</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>النقاط المكتسبة</span>
+            <strong>{{ total_xp|default(0) }}</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>المستوى الحالي</span>
+            <strong>{{ level|default(1) }}</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>الاختبارات الناجحة</span>
+            <strong>{{ passed_quizzes|default(0) }}</strong>
+        </article>
+
+    </div>
+
+    <section class="dashboard-section">
+        <h2>مسارك التعليمي</h2>
+
+        <div class="dashboard-grid">
+
+            <article class="dashboard-card">
+                <h3>📚 قسم الدراسة</h3>
+                <p>تابع الدروس التعليمية في مجالات الأمن السيبراني والبرمجة.</p>
+                <a href="{{ url_for('courses') }}">استكشاف الدروس</a>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>🧪 المختبرات</h3>
+                <p>طبّق ما تعلمته في بيئة تدريبية آمنة.</p>
+                <a href="{{ url_for('labs') }}">دخول المختبرات</a>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>📝 الاختبارات</h3>
+                <p>اختبر معلوماتك وتابع نتائجك التعليمية.</p>
+                <a href="{{ url_for('quizzes') }}">بدء الاختبارات</a>
+            </article>
+
+            <article class="dashboard-card">
+                <h3>🏆 الشهادات</h3>
+                <p>استعرض الشهادات التي حصلت عليها بعد إكمال المتطلبات.</p>
+                <a href="{{ url_for('certificates') }}">شهاداتي</a>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>تقدمك العام</h2>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>نسبة الإنجاز</span>
+                <strong>{{ progress|default(0) }}%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div
+                    class="progress-fill"
+                    style="width: {{ progress|default(0) }}%;"
+                ></div>
+            </div>
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}

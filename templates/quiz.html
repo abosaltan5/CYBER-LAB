@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ quiz_title }} | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="quiz-page">
+
+    <div class="page-heading">
+        <p class="hero-label">CYBER LAB ACADEMY</p>
+        <h1>{{ quiz_title }}</h1>
+        <p>أجب عن الأسئلة ثم أرسل إجاباتك لمعرفة نتيجتك.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('quiz_detail', quiz_key=quiz_key) }}">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        {% for question in questions %}
+        {% set question_index = loop.index0 %}
+
+        <article class="quiz-question">
+            <h2>السؤال {{ loop.index }}</h2>
+            <p class="question-text">{{ question.question }}</p>
+
+            <div class="quiz-options">
+                {% for option in question.options %}
+                <label class="quiz-option">
+                    <input
+                        type="radio"
+                        name="answer_{{ question_index }}"
+                        value="{{ loop.index0 }}"
+                        required
+                    >
+                    <span>{{ option }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </article>
+        {% endfor %}
+
+        <button type="submit" class="btn">
+            إرسال الإجابات وعرض النتيجة
+        </button>
+
+    </form>
+
+    <div class="lesson-actions">
+        <a href="{{ url_for('quizzes') }}" class="btn">
+            العودة إلى الاختبارات
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,235 @@
+{% extends "base.html" %}
+
+{% block title %}مركز الإنجازات | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="achievements-page">
+
+    <header class="achievements-header">
+        <span class="achievements-tag">ACHIEVEMENT SYSTEM</span>
+        <h1>مركز الإنجازات</h1>
+        <p>تابع إنجازاتك التعليمية واكتشف أهدافك القادمة.</p>
+    </header>
+
+    <div class="achievements-stats">
+        <div class="achievement-stat">
+            <span>إجمالي الإنجازات</span>
+            <strong id="achievement-total">0</strong>
+        </div>
+
+        <div class="achievement-stat">
+            <span>الإنجازات المحققة</span>
+            <strong id="achievement-unlocked">0</strong>
+        </div>
+
+        <div class="achievement-stat">
+            <span>الإنجازات المتبقية</span>
+            <strong id="achievement-remaining">0</strong>
+        </div>
+    </div>
+
+    <div class="achievements-progress">
+        <div class="achievements-progress-heading">
+            <h2>تقدم الإنجازات</h2>
+            <strong id="achievement-percentage">0%</strong>
+        </div>
+
+        <div class="achievements-progress-track">
+            <div id="achievement-progress-bar"></div>
+        </div>
+    </div>
+
+    <div class="achievements-section-heading">
+        <h2>قائمة الإنجازات</h2>
+        <p>أكمل الأنشطة التعليمية لفتح إنجازات جديدة.</p>
+    </div>
+
+    <div id="achievements-grid" class="achievements-grid"></div>
+
+    <footer class="achievements-footer">
+        CYBER LAB — ACHIEVEMENTS CENTER
+    </footer>
+
+</section>
+
+<script>
+(function () {
+    const achievements = [
+        {
+            id: "first_step",
+            title: "الخطوة الأولى",
+            description: "أكمل أول درس تعليمي.",
+            icon: "01",
+            target: 1,
+            category: "التعلم",
+            metric: "lessons"
+        },
+        {
+            id: "knowledge",
+            title: "باحث المعرفة",
+            description: "أكمل خمسة دروس تعليمية.",
+            icon: "02",
+            target: 5,
+            category: "التعلم",
+            metric: "lessons"
+        },
+        {
+            id: "linux_beginner",
+            title: "مستكشف Linux",
+            description: "أكمل عشرة دروس تعليمية.",
+            icon: "03",
+            target: 10,
+            category: "Linux",
+            metric: "lessons"
+        },
+        {
+            id: "quiz_starter",
+            title: "بداية الاختبارات",
+            description: "أكمل أول اختبار.",
+            icon: "04",
+            target: 1,
+            category: "الاختبارات",
+            metric: "quizzes"
+        },
+        {
+            id: "quiz_master",
+            title: "متقدم الاختبارات",
+            description: "أكمل خمسة اختبارات.",
+            icon: "05",
+            target: 5,
+            category: "الاختبارات",
+            metric: "quizzes"
+        },
+        {
+            id: "lab_explorer",
+            title: "مستكشف المختبر",
+            description: "أكمل ثلاثة مختبرات تعليمية.",
+            icon: "06",
+            target: 3,
+            category: "المختبرات",
+            metric: "labs"
+        },
+        {
+            id: "learning_path",
+            title: "طريق المعرفة",
+            description: "أكمل عشرين درسًا تعليميًا.",
+            icon: "07",
+            target: 20,
+            category: "التعلم",
+            metric: "lessons"
+        },
+        {
+            id: "dedication",
+            title: "الالتزام بالتعلم",
+            description: "أكمل عشرة اختبارات.",
+            icon: "08",
+            target: 10,
+            category: "الاختبارات",
+            metric: "quizzes"
+        }
+    ];
+
+    const storageKey = "cyber_lab_achievement_progress";
+
+    const grid = document.getElementById("achievements-grid");
+
+    function loadProgress() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem(storageKey) || "{}"
+            );
+
+            return {
+                lessons: Math.max(0, Math.min(1000,
+                    Number(data.lessons) || 0)),
+                quizzes: Math.max(0, Math.min(1000,
+                    Number(data.quizzes) || 0)),
+                labs: Math.max(0, Math.min(1000,
+                    Number(data.labs) || 0))
+            };
+        } catch {
+            return { lessons: 0, quizzes: 0, labs: 0 };
+        }
+    }
+
+    function renderAchievements() {
+        const progress = loadProgress();
+
+        const unlocked = achievements.filter(item =>
+            progress[item.metric] >= item.target
+        );
+
+        const percentage = Math.round(
+            (unlocked.length / achievements.length) * 100
+        );
+
+        document.getElementById("achievement-total").textContent =
+            achievements.length;
+
+        document.getElementById("achievement-unlocked").textContent =
+            unlocked.length;
+
+        document.getElementById("achievement-remaining").textContent =
+            achievements.length - unlocked.length;
+
+        document.getElementById("achievement-percentage").textContent =
+            percentage + "%";
+
+        document.getElementById("achievement-progress-bar").style.width =
+            percentage + "%";
+
+        grid.replaceChildren();
+
+        achievements.forEach(item => {
+            const current = progress[item.metric];
+            const achieved = current >= item.target;
+
+            const card = document.createElement("article");
+            card.className = "achievement-card";
+
+            if (achieved) {
+                card.classList.add("is-unlocked");
+            }
+
+            const icon = document.createElement("div");
+            icon.className = "achievement-icon";
+            icon.textContent = item.icon;
+
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+
+            const description = document.createElement("p");
+            description.textContent = item.description;
+
+            const category = document.createElement("span");
+            category.className = "achievement-category";
+            category.textContent = item.category;
+
+            const progressText = document.createElement("small");
+            progressText.textContent =
+                "التقدم: " + Math.min(current, item.target) +
+                " / " + item.target;
+
+            const status = document.createElement("strong");
+            status.className = "achievement-status";
+            status.textContent = achieved ? "مفتوح" : "مقفل";
+
+            card.append(
+                icon,
+                title,
+                description,
+                category,
+                progressText,
+                status
+            );
+
+            grid.appendChild(card);
+        });
+    }
+
+    renderAchievements();
+})();
+</script>
+
+{% endblock %}

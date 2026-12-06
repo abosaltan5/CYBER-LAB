@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}مركز الدعم الفني | CYBER LAB{% endblock %}
+
+{% block content %}
+<section class="support-page">
+
+    <header class="support-header">
+        <span class="support-badge">CYBER LAB SUPPORT</span>
+        <h1>مركز الدعم الفني</h1>
+        <p>نساعدك على فهم المنصة وحل المشكلات التعليمية.</p>
+    </header>
+
+    <div class="support-info-grid">
+        <article class="support-info-card">
+            <h3>المساعدة التقنية</h3>
+            <p>إرشادات للتعامل مع مشكلات استخدام المنصة.</p>
+        </article>
+
+        <article class="support-info-card">
+            <h3>المساعدة التعليمية</h3>
+            <p>استفسارات حول الدورات والدروس والتحديات.</p>
+        </article>
+
+        <article class="support-info-card">
+            <h3>الإبلاغ عن مشكلة</h3>
+            <p>سجّل تفاصيل المشكلة لمراجعتها لاحقاً.</p>
+        </article>
+    </div>
+
+    <div class="support-form-card">
+        <h2>إرسال استفسار</h2>
+        <p class="support-description">
+            اكتب تفاصيل استفسارك. سيُحفظ محلياً في هذا المتصفح.
+        </p>
+
+        <form id="support-form">
+
+            <div class="support-field">
+                <label for="support-subject">عنوان الاستفسار</label>
+                <input id="support-subject" type="text"
+                       maxlength="100" required
+                       placeholder="اكتب عنواناً مختصراً">
+            </div>
+
+            <div class="support-field">
+                <label for="support-category">نوع الاستفسار</label>
+                <select id="support-category" required>
+                    <option value="technical">مشكلة تقنية</option>
+                    <option value="education">استفسار تعليمي</option>
+                    <option value="account">الحساب والإعدادات</option>
+                    <option value="other">أخرى</option>
+                </select>
+            </div>
+
+            <div class="support-field">
+                <label for="support-message">تفاصيل الاستفسار</label>
+                <textarea id="support-message" rows="6"
+                          maxlength="2000" required
+                          placeholder="اشرح المشكلة أو الاستفسار..."></textarea>
+            </div>
+
+            <button type="submit" class="support-submit">
+                حفظ الاستفسار
+            </button>
+
+        </form>
+
+        <p id="support-feedback" class="support-feedback"
+           role="status" aria-live="polite"></p>
+    </div>
+
+    <section class="support-history">
+        <h2>استفساراتك المحفوظة</h2>
+        <div id="support-list"></div>
+        <p id="support-empty" class="support-empty">
+            لا توجد استفسارات محفوظة حالياً.
+        </p>
+    </section>
+
+    <p class="support-notice">
+        هذه نسخة تعليمية محلية. لا تُرسل الاستفسارات إلى خادم،
+        ولا تكتب كلمات المرور أو المعلومات الشخصية أو الحساسة.
+    </p>
+
+</section>
+
+<script>
+(() => {
+    const storageKey = "cyber_lab_support_requests";
+    const form = document.getElementById("support-form");
+    const list = document.getElementById("support-list");
+    const empty = document.getElementById("support-empty");
+    const feedback = document.getElementById("support-feedback");
+
+    let requests = [];
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        requests = Array.isArray(saved) ? saved.slice(0, 100) : [];
+    } catch {
+        requests = [];
+    }
+
+    function renderRequests() {
+        list.replaceChildren();
+        empty.hidden = requests.length > 0;
+
+        requests.forEach((request, index) => {
+            const card = document.createElement("article");
+            card.className = "support-request-card";
+
+            const title = document.createElement("h3");
+            title.textContent = request.subject;
+
+            const category = document.createElement("p");
+            category.textContent = "التصنيف: " + request.category;
+
+            const message = document.createElement("p");
+            message.textContent = request.message;
+
+            const date = document.createElement("small");
+            date.textContent = request.date;
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "support-delete";
+            remove.textContent = "حذف";
+
+            remove.addEventListener("click", () => {
+                requests.splice(index, 1);
+                saveRequests();
+            });
+
+            card.append(title, category, message, date, remove);
+            list.appendChild(card);
+        });
+    }
+
+    function saveRequests() {
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(requests));
+            renderRequests();
+        } catch {
+            feedback.textContent = "تعذر حفظ الاستفسار محلياً.";
+        }
+    }
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (requests.length >= 100) {
+            feedback.textContent = "وصلت إلى الحد الأقصى للاستفسارات.";
+            return;
+        }
+
+        const request = {
+            subject: document.getElementById("support-subject").value.trim(),
+            category: document.getElementById("support-category").value,
+            message: document.getElementById("support-message").value.trim(),
+            date: new Date().toLocaleString()
+        };
+
+        if (!request.subject || !request.message) return;
+
+        requests.unshift(request);
+        saveRequests();
+        form.reset();
+        feedback.textContent = "تم حفظ الاستفسار محلياً بنجاح.";
+    });
+
+    renderRequests();
+})();
+</script>
+{% endblock %}

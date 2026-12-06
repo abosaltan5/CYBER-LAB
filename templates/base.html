@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="{{ session.get('language', 'ar') }}"
+      dir="{{ 'rtl' if session.get('language', 'ar') == 'ar' else 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d16">
+
+    <title>{% block title %}CYBER LAB ACADEMY{% endblock %}</title>
+
+    <meta name="description"
+          content="CYBER LAB - Cybersecurity and Programming Academy">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css', v=19) }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-content">
+
+        <a href="{{ url_for('index') }}" class="academy-name">
+            <span class="brand-mark">✦</span>
+            CYBER LAB
+        </a>
+
+        <nav class="social-icons" aria-label="CYBER LAB social media">
+            <a href="https://www.instagram.com/cyber_lab77/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" class="icon-dot"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@cyber_lab77" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.2a4.2 4.2 0 1 1-4-4.2"/><path d="M14 3c.5 3 2.5 5 5 5.5"/></svg>
+            </a>
+            <a href="https://x.com/CYBERLABqatz" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+            </a>
+            <a href="https://t.me/Sd_tul9" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3.8 9.7c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.3c.2.7.1 1 .8 1 .5 0 .8-.2 1.1-.5l2.5-2.4 5.2 3.8c1 .6 1.7.3 1.9-.9L23 4.5C23.3 3 22.4 2.5 21 3z"/><path d="M8.2 12.5L18.5 6.1l-7.9 7.5"/></svg>
+            </a>
+        </nav>
+
+        <div class="language-switch">
+            <a href="?lang=ar">العربية</a>
+            <span>|</span>
+            <a href="?lang=en">English</a>
+        </div>
+
+    </div>
+</header>
+
+<div class="page-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span class="sidebar-logo">CL</span>
+            <div>
+                <strong>CYBER LAB</strong>
+                <small>ACADEMY</small>
+                <span class="sidebar-owner">OWNER: GHOST</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">
+                {{ 'القائمة الرئيسية' if session.get('language', 'ar') == 'ar' else 'MAIN MENU' }}
+            </p>
+
+            <a href="{{ url_for('index') }}" class="nav-link">
+                <span>⌂</span>
+                {{ 'الرئيسية' if session.get('language', 'ar') == 'ar' else 'Home' }}
+            </a>
+
+            <a href="{{ url_for('courses') }}" class="nav-link nav-start-education">
+                <span>▶</span>
+                {{ 'ابدأ التعليم' if session.get('language', 'ar') == 'ar' else 'Start Learning' }}
+            </a>
+
+            <a href="{{ url_for('courses') }}" class="nav-link">
+                <span>▤</span>
+                {{ 'الدورات التعليمية' if session.get('language', 'ar') == 'ar' else 'Courses' }}
+            </a>
+
+            <a href="{{ url_for('labs') }}" class="nav-link">
+                <span>⌘</span>
+                {{ 'المختبرات' if session.get('language', 'ar') == 'ar' else 'Labs' }}
+            </a>
+
+            <a href="{{ url_for('quizzes') }}" class="nav-link">
+                <span>✓</span>
+                {{ 'الاختبارات' if session.get('language', 'ar') == 'ar' else 'Quizzes' }}
+            </a>
+
+            <a href="{{ url_for('link_safety') }}" class="nav-link">
+                <span>⌕</span>
+                {{ 'مركز أمان الروابط' if session.get('language', 'ar') == 'ar' else 'Link Safety Center' }}
+            </a>
+
+            <p class="nav-heading">
+                {{ 'حسابي' if session.get('language', 'ar') == 'ar' else 'MY ACCOUNT' }}
+            </p>
+
+            {% if session.get('user_id') %}
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>▦</span>
+                {{ 'لوحة التحكم' if session.get('language', 'ar') == 'ar' else 'Dashboard' }}
+            </a>
+
+            <a href="{{ url_for('certificates') }}" class="nav-link">
+                <span>♜</span>
+                {{ 'شهاداتي' if session.get('language', 'ar') == 'ar' else 'Certificates' }}
+            </a>
+            <p class="nav-heading">
+                {{ 'ملفي وأدواتي' if session.get('language', 'ar') == 'ar' else 'MY TOOLS' }}
+            </p>
+            <a href="{{ url_for('profile_page') }}" class="nav-link">♙ {{ 'الملف الشخصي' if session.get('language', 'ar') == 'ar' else 'Profile' }}</a>
+            <a href="{{ url_for('activity_page') }}" class="nav-link">◷ {{ 'سجل النشاطات' if session.get('language', 'ar') == 'ar' else 'Activity' }}</a>
+            <a href="{{ url_for('static_page', page_key='achievements') }}" class="nav-link">🏆 {{ 'الإنجازات' if session.get('language', 'ar') == 'ar' else 'Achievements' }}</a>
+            <a href="{{ url_for('analytics') }}" class="nav-link">▥ {{ 'التحليلات' if session.get('language', 'ar') == 'ar' else 'Analytics' }}</a>
+            <a href="{{ url_for('static_page', page_key='announcements') }}" class="nav-link">▣ {{ 'الإعلانات' if session.get('language', 'ar') == 'ar' else 'Announcements' }}</a>
+            <a href="{{ url_for('static_page', page_key='challenges') }}" class="nav-link">◇ {{ 'التحديات' if session.get('language', 'ar') == 'ar' else 'Challenges' }}</a>
+            <a href="{{ url_for('static_page', page_key='feedback') }}" class="nav-link">✎ {{ 'الملاحظات' if session.get('language', 'ar') == 'ar' else 'Feedback' }}</a>
+            <a href="{{ url_for('static_page', page_key='file-analysis') }}" class="nav-link">▧ {{ 'تحليل الملفات' if session.get('language', 'ar') == 'ar' else 'File Analysis' }}</a>
+            <a href="{{ url_for('static_page', page_key='glossary') }}" class="nav-link">▤ {{ 'قاموس المصطلحات' if session.get('language', 'ar') == 'ar' else 'Glossary' }}</a>
+            <a href="{{ url_for('static_page', page_key='help') }}" class="nav-link">? {{ 'المساعدة' if session.get('language', 'ar') == 'ar' else 'Help' }}</a>
+            <a href="{{ url_for('static_page', page_key='learning-center') }}" class="nav-link">⌂ {{ 'مركز التعلم' if session.get('language', 'ar') == 'ar' else 'Learning Center' }}</a>
+            <a href="{{ url_for('static_page', page_key='learning-paths') }}" class="nav-link">⇢ {{ 'مسارات التعلم' if session.get('language', 'ar') == 'ar' else 'Learning Paths' }}</a>
+            <a href="{{ url_for('static_page', page_key='notifications') }}" class="nav-link">♧ {{ 'الإشعارات' if session.get('language', 'ar') == 'ar' else 'Notifications' }}</a>
+            <a href="{{ url_for('static_page', page_key='phishing-awareness') }}" class="nav-link">⚑ {{ 'التوعية بالتصيد' if session.get('language', 'ar') == 'ar' else 'Phishing Awareness' }}</a>
+            <a href="{{ url_for('static_page', page_key='resources') }}" class="nav-link">▣ {{ 'مكتبة الموارد' if session.get('language', 'ar') == 'ar' else 'Resources' }}</a>
+            <a href="{{ url_for('static_page', page_key='security-center') }}" class="nav-link">⬡ {{ 'مركز الأمان' if session.get('language', 'ar') == 'ar' else 'Security Center' }}</a>
+            <a href="{{ url_for('static_page', page_key='security-reports') }}" class="nav-link">▤ {{ 'التقارير الأمنية' if session.get('language', 'ar') == 'ar' else 'Security Reports' }}</a>
+            <a href="{{ url_for('static_page', page_key='settings') }}" class="nav-link">⚙ {{ 'الإعدادات' if session.get('language', 'ar') == 'ar' else 'Settings' }}</a>
+            <a href="{{ url_for('static_page', page_key='study-planner') }}" class="nav-link">◷ {{ 'مخطط الدراسة' if session.get('language', 'ar') == 'ar' else 'Study Planner' }}</a>
+            <a href="{{ url_for('static_page', page_key='support') }}" class="nav-link">✉ {{ 'الدعم الفني' if session.get('language', 'ar') == 'ar' else 'Support' }}</a>
+            <a href="{{ url_for('static_page', page_key='system-logs') }}" class="nav-link">▥ {{ 'سجل النظام' if session.get('language', 'ar') == 'ar' else 'System Logs' }}</a>
+            <a href="{{ url_for('static_page', page_key='url-analysis') }}" class="nav-link">⌕ {{ 'تحليل الروابط' if session.get('language', 'ar') == 'ar' else 'URL Analysis' }}</a>
+
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit" class="nav-link nav-logout">
+                    <span>↪</span>
+                    {{ 'تسجيل الخروج' if session.get('language', 'ar') == 'ar' else 'Logout' }}
+                </button>
+            </form>
+
+            {% else %}
+
+            <a href="{{ url_for('login') }}" class="nav-link">
+                <span>⇥</span>
+                {{ 'تسجيل الدخول' if session.get('language', 'ar') == 'ar' else 'Login' }}
+            </a>
+
+            <a href="{{ url_for('register') }}" class="nav-link">
+                <span>＋</span>
+                {{ 'إنشاء حساب' if session.get('language', 'ar') == 'ar' else 'Register' }}
+            </a>
+
+            {% endif %}
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+
+    </aside>
+
+    <button type="button" id="sidebar-toggle"
+            class="sidebar-toggle"
+            aria-label="إخفاء القائمة"
+            aria-expanded="true">
+        ‹
+    </button>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+<footer class="site-footer">
+    <p>© CYBER LAB ACADEMY</p>
+    <p>Learn, Practice, Evolve.</p>
+
+    <section class="social-links" aria-label="CYBER LAB social media">
+        <h3>تابع CYBER LAB</h3>
+        <div class="social-links-list">
+            <a href="https://www.instagram.com/cyber_lab77/"
+               target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.tiktok.com/@cyber_lab77"
+               target="_blank" rel="noopener noreferrer">TikTok</a>
+            <a href="https://x.com/CYBERLABqatz"
+               target="_blank" rel="noopener noreferrer">X / Twitter</a>
+            <a href="https://t.me/Sd_tul9"
+               target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+    </section>
+</footer>
+
+{% block scripts %}{% endblock %}
+
+<script>
+/* CYBER LAB SIDEBAR TOGGLE */
+(function () {
+    const body = document.body;
+    const button = document.getElementById("sidebar-toggle");
+
+    if (!button) return;
+
+    if (window.matchMedia("(max-width: 768px)").matches) {
+        body.classList.add("sidebar-collapsed");
+    }
+
+    function updateButton() {
+        const closed = body.classList.contains("sidebar-collapsed");
+        button.textContent = closed ? "›" : "‹";
+        button.setAttribute("aria-expanded", String(!closed));
+        button.setAttribute(
+            "aria-label",
+            closed ? "إظهار القائمة" : "إخفاء القائمة"
+        );
+    }
+
+    button.addEventListener("click", function () {
+        body.classList.toggle("sidebar-collapsed");
+        updateButton();
+    });
+
+    updateButton();
+})();
+</script>
+<script src="{{ url_for('static', filename='js/site_music.js', v=4) }}" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}الدورات التعليمية | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="courses-page">
+
+    <div class="page-heading">
+        <p class="hero-label">LEARNING CENTER</p>
+        <h1>
+            {{ "الدورات التعليمية" if session.get("language", "ar") == "ar" else "Learning Courses" }}
+        </h1>
+        <p>
+            {{ "اختر المجال الذي تريد تعلمه وابدأ رحلتك خطوة بخطوة."
+            if session.get("language", "ar") == "ar"
+            else "Choose a subject and begin your learning journey step by step." }}
+        </p>
+    </div>
+
+    <div class="academy-grid">
+
+        {% for course in courses %}
+
+        <article class="academy-card">
+
+            <span class="course-number">
+                {{ "%02d"|format(loop.index) }}
+            </span>
+
+            <h2>{{ course.title }}</h2>
+
+            <p>{{ course.description }}</p>
+
+            <span class="course-level">
+                {{ course.lesson_count }}
+                {{ "دروس" if session.get("language", "ar") == "ar" else "Lessons" }}
+            </span>
+
+            {% if course.lessons %}
+            <a class="btn course-start-btn"
+               href="{{ url_for('lesson_detail', course_key=course.key, lesson_id=course.lessons[0].id) }}">
+                {{ "ابدأ التعلّم" if session.get("language", "ar") == "ar" else "Start Learning" }}
+            </a>
+            {% endif %}
+
+            {% if course.lessons %}
+
+            <div class="course-lessons">
+
+                {% for lesson in course.lessons %}
+
+                <div class="lesson-item">
+
+                    <h3>
+                        {{ lesson.title_ar if session.get("language", "ar") == "ar" else lesson.title_en }}
+                    </h3>
+
+                    <p>
+                        {{ lesson.description_ar if session.get("language", "ar") == "ar" else lesson.description_en }}
+                    </p>
+
+                    <a href="{{ url_for('lesson_detail', course_key=course.key, lesson_id=lesson.id) }}">
+                        {{ "فتح الدرس" if session.get("language", "ar") == "ar" else "Open Lesson" }}
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <p>
+                {{ "ستتوفر الدروس قريباً." if session.get("language", "ar") == "ar" else "Lessons coming soon." }}
+            </p>
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}شهاداتي | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="certificates-page">
+
+    <div class="page-heading">
+        <p class="hero-label">CYBER LAB ACADEMY</p>
+        <h1>شهادات الإنجاز</h1>
+        <p>إنجازاتك التعليمية محفوظة هنا، وكل شهادة تحمل رقم تحقق مستقل.</p>
+    </div>
+
+    <div class="certificate-summary">
+        <div class="stat-card">
+            <span>عدد الشهادات</span>
+            <strong>{{ certificates|length if certificates is defined else 0 }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>الأكاديمية</span>
+            <strong>CYBER LAB</strong>
+        </div>
+    </div>
+
+    <div class="certificates-list">
+
+        {% if certificates %}
+
+            {% for certificate in certificates %}
+
+                <article class="cl-certificate cl-certificate-{{ certificate.certificate_style }}">
+
+                    <div class="cl-certificate-frame">
+
+                        <div class="cl-certificate-top">
+                            <div class="cl-academy-mark">
+                                <svg viewBox="0 0 64 64" aria-hidden="true">
+                                    <path d="M32 4 55 13v17c0 15-9 25-23 30C18 55 9 45 9 30V13z"/>
+                                    <path d="m21 32 7 7 16-17"/>
+                                </svg>
+                            </div>
+
+                            <div class="cl-academy-name">
+                                <strong>CYBER LAB</strong>
+                                <span>ACADEMY</span>
+                            </div>
+
+                            <span class="cl-certificate-label">
+        {% if certificate.certificate_style == "elite" %}
+            ELITE ADMINISTRATIVE GRANT
+        {% elif certificate.certificate_type == "administrative_grant" %}
+            CERTIFICATE OF RECOGNITION
+        {% else %}
+            CERTIFICATE OF COMPLETION
+        {% endif %}
+    </span>
+                        </div>
+
+                        <div class="cl-certificate-body">
+
+                            <p class="cl-award-line">تتشرف أكاديمية سايبر لاب بمنح هذه الشهادة إلى</p>
+
+                            <h2>{{ certificate.student_name|default('طالب الأكاديمية') }}</h2>
+
+                            <p class="cl-completion-line">
+        {% if certificate.certificate_type == "administrative_grant" %}
+            تقديراً من إدارة أكاديمية سايبر لاب
+        {% else %}
+            تقديراً لإتمام المتطلبات التعليمية للدورات
+        {% endif %}
+    </p>
+
+                            <h3>{{ certificate.course_name|default('شهادة إتمام دورة') }}</h3>
+
+                            <p class="cl-group-courses">
+                                {{ certificate.course_names|join(' • ') }}
+                            </p>
+
+                            {% if certificate.certificate_type == "administrative_grant" %}
+                                <p class="cl-admin-grant">
+                                    تكريم إداري من أكاديمية CYBER LAB
+                                </p>
+                            {% endif %}
+
+                            <div class="cl-certificate-art" aria-hidden="true">
+                                <svg viewBox="0 0 120 120">
+                                    <path class="cl-art-outer" d="M60 5 73 17 91 15 96 33 111 43 104 61 111 78 95 89 91 107 72 104 60 116 47 104 29 107 24 89 9 78 16 61 9 43 25 33 29 15 48 17z"/>
+                                    <path class="cl-art-inner" d="M60 22 69 31 82 29 85 42 97 49 91 62 97 75 84 83 81 96 68 93 60 102 51 93 38 96 35 83 23 75 29 62 23 49 36 42 39 29 52 31z"/>
+                                    <path class="cl-art-symbol" d="M60 40 65 55 81 55 68 65 73 81 60 71 47 81 52 65 39 55 55 55z"/>
+                                </svg>
+                            </div>
+
+                            <p class="cl-honour-line">بكل فخر واعتزاز، نتمنى له دوام التقدم والنجاح</p>
+
+                        </div>
+
+                        <div class="cl-certificate-footer">
+                            <div class="cl-signature">
+                                <span class="cl-signature-script">CYBER LAB</span>
+                                <span class="cl-signature-line"></span>
+                                <strong>توقيع الأكاديمية</strong>
+                            </div>
+
+                            <div class="cl-certificate-seal">
+                                <span>CL</span>
+                                <small>VERIFIED</small>
+                            </div>
+
+                            <div class="cl-issue-data">
+                                <span>تاريخ الإصدار</span>
+                                <strong>{{ certificate.issued_at|default('—') }}</strong>
+                                <span>أرقام التحقق</span>
+                                {% for code in certificate.certificate_codes %}
+                                    <strong class="cl-certificate-code">{{ code }}</strong>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="cl-certificate-actions">
+                        <span>
+        {% if certificate.certificate_style == "elite" %}
+            منحة النخبة الإدارية
+        {% elif certificate.certificate_type == "administrative_grant" %}
+            شهادة تكريم إداري
+        {% else %}
+            شهادة إنجاز تعليمية
+        {% endif %}
+    </span>
+                        <button type="button" onclick="window.print()">طباعة / حفظ PDF</button>
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="dashboard-card empty-certificates">
+                <h2>لم تحصل على شهادات بعد</h2>
+                <p>أكمل الدروس والاختبارات المطلوبة لتبدأ بجمع إنجازاتك.</p>
+                <a href="{{ url_for('courses') }}" class="primary-button">
+                    استكشاف الدورات
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

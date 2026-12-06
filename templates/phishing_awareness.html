@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}التوعية بالتصيد الإلكتروني | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="phishing-page">
+
+    <header class="phishing-header">
+        <span class="phishing-tag">CYBER LAB - SECURITY AWARENESS</span>
+        <h1>مركز التوعية بالتصيد الإلكتروني</h1>
+        <p>
+            تعلّم كيف تتعرف على محاولات التصيد وتحمي بياناتك
+            وحساباتك من الرسائل والروابط المشبوهة.
+        </p>
+    </header>
+
+    <div class="phishing-alert">
+        <strong>قاعدة أمنية مهمة</strong>
+        <p>
+            لا تضغط على رابط مشبوه، ولا تشارك كلمة المرور
+            أو رموز التحقق مع أي شخص.
+        </p>
+    </div>
+
+    <h2 class="phishing-section-title">علامات التصيد الإلكتروني</h2>
+
+    <div class="phishing-grid">
+
+        <article class="phishing-card">
+            <span class="phishing-number">01</span>
+            <h3>الاستعجال والتهديد</h3>
+            <p>رسائل تطلب منك التصرف فورًا أو تهدد بإغلاق حسابك.</p>
+        </article>
+
+        <article class="phishing-card">
+            <span class="phishing-number">02</span>
+            <h3>الروابط الغريبة</h3>
+            <p>روابط لا تتطابق مع الموقع الرسمي أو تحتوي على أسماء مضللة.</p>
+        </article>
+
+        <article class="phishing-card">
+            <span class="phishing-number">03</span>
+            <h3>طلب المعلومات السرية</h3>
+            <p>طلب كلمات المرور أو رموز التحقق أو البيانات الشخصية.</p>
+        </article>
+
+        <article class="phishing-card">
+            <span class="phishing-number">04</span>
+            <h3>المرفقات غير المتوقعة</h3>
+            <p>ملفات تصل دون طلب منك أو من مصدر غير معروف.</p>
+        </article>
+
+    </div>
+
+    <h2 class="phishing-section-title">كيف تحمي نفسك؟</h2>
+
+    <div class="phishing-checklist">
+        <div>تحقق من عنوان المرسل قبل الوثوق بالرسالة.</div>
+        <div>افتح المواقع من عناوينها الرسمية بنفسك.</div>
+        <div>فعّل المصادقة الثنائية لحساباتك.</div>
+        <div>حدّث نظام الهاتف والتطبيقات باستمرار.</div>
+        <div>لا تثبّت ملفات APK من مصادر مجهولة.</div>
+        <div>أبلغ عن الرسائل المشبوهة واحذفها.</div>
+    </div>
+
+    <h2 class="phishing-section-title">اختبار الوعي الأمني</h2>
+
+    <div class="phishing-quiz" id="phishing-quiz">
+
+        <p class="phishing-question" id="phishing-question">
+            وصلت إليك رسالة تطلب كلمة المرور لتجنب إغلاق حسابك.
+            ماذا تفعل؟
+        </p>
+
+        <div class="phishing-options" id="phishing-options">
+
+            <button type="button" data-answer="0">
+                أرسل كلمة المرور بسرعة.
+            </button>
+
+            <button type="button" data-answer="1">
+                أتجاهل الرابط وأتحقق من الموقع الرسمي.
+            </button>
+
+            <button type="button" data-answer="0">
+                أرسل رمز التحقق للمرسل.
+            </button>
+
+        </div>
+
+        <p class="phishing-feedback" id="phishing-feedback"
+           aria-live="polite"></p>
+
+        <button type="button" class="phishing-next"
+                id="phishing-next" hidden>
+            السؤال التالي
+        </button>
+
+        <div class="phishing-score" id="phishing-score">
+            النتيجة: 0
+        </div>
+
+    </div>
+
+    <footer class="phishing-footer">
+        CYBER LAB ACADEMY — THINK BEFORE YOU CLICK.
+    </footer>
+
+</section>
+
+<script>
+(function () {
+    const questions = [
+        {
+            question: "وصلتك رسالة تطلب كلمة المرور لتجنب إغلاق حسابك. ماذا تفعل؟",
+            options: [
+                "أرسل كلمة المرور بسرعة.",
+                "أتحقق من الموقع الرسمي.",
+                "أرسل رمز التحقق."
+            ],
+            correct: 1,
+            explanation: "صحيح! تحقق من الموقع الرسمي ولا تشارك بيانات الدخول."
+        },
+        {
+            question: "وصلك ملف APK من شخص لا تعرفه. ما التصرف الآمن؟",
+            options: [
+                "أثبته مباشرة.",
+                "أرسله إلى أصدقائي.",
+                "لا أثبته وأتحقق من مصدره."
+            ],
+            correct: 2,
+            explanation: "صحيح! لا تثبّت التطبيقات من مصادر مجهولة."
+        },
+        {
+            question: "كيف تتعامل مع رابط يدّعي أنه تابع لبنكك؟",
+            options: [
+                "أفتح تطبيق البنك الرسمي بنفسي.",
+                "أدخل بياناتي في الرابط.",
+                "أرسل الرابط إلى الآخرين."
+            ],
+            correct: 0,
+            explanation: "صحيح! استخدم التطبيق أو العنوان الرسمي المعروف."
+        },
+        {
+            question: "طلب منك شخص رمز التحقق الذي وصلك برسالة. ماذا تفعل؟",
+            options: [
+                "أعطيه الرمز.",
+                "أرفض مشاركة الرمز.",
+                "أنشر الرمز في مجموعة."
+            ],
+            correct: 1,
+            explanation: "صحيح! رموز التحقق سرية ولا يجب مشاركتها."
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionEl = document.getElementById("phishing-question");
+    const optionsEl = document.getElementById("phishing-options");
+    const feedbackEl = document.getElementById("phishing-feedback");
+    const nextBtn = document.getElementById("phishing-next");
+    const scoreEl = document.getElementById("phishing-score");
+
+    function renderQuestion() {
+        answered = false;
+        feedbackEl.textContent = "";
+        nextBtn.hidden = true;
+
+        const item = questions[current];
+        questionEl.textContent =
+            `السؤال ${current + 1} من ${questions.length}: ${item.question}`;
+
+        optionsEl.replaceChildren();
+
+        item.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = option;
+
+            button.addEventListener("click", () => {
+                if (answered) return;
+
+                answered = true;
+
+                if (index === item.correct) {
+                    score++;
+                    feedbackEl.textContent = item.explanation;
+                } else {
+                    feedbackEl.textContent =
+                        "إجابة غير صحيحة. " + item.explanation;
+                }
+
+                optionsEl.querySelectorAll("button").forEach(btn => {
+                    btn.disabled = true;
+                });
+
+                scoreEl.textContent = `النتيجة: ${score}`;
+                nextBtn.hidden = false;
+            });
+
+            optionsEl.appendChild(button);
+        });
+    }
+
+    nextBtn.addEventListener("click", () => {
+        current++;
+
+        if (current < questions.length) {
+            renderQuestion();
+            return;
+        }
+
+        questionEl.textContent = "اكتمل اختبار الوعي الأمني!";
+        optionsEl.replaceChildren();
+
+        feedbackEl.textContent =
+            `نتيجتك النهائية: ${score} من ${questions.length}`;
+
+        nextBtn.textContent = "إعادة الاختبار";
+        nextBtn.hidden = false;
+
+        nextBtn.onclick = () => {
+            current = 0;
+            score = 0;
+            scoreEl.textContent = "النتيجة: 0";
+            nextBtn.textContent = "السؤال التالي";
+            nextBtn.onclick = null;
+            renderQuestion();
+        };
+    });
+
+    renderQuestion();
+})();
+</script>
+
+{% endblock %}

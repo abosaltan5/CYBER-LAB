@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+
+{% block title %}مسارات التعلم | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="paths-page">
+
+    <header class="paths-header">
+        <span class="paths-tag">LEARNING PATHWAYS</span>
+        <h1>مسارات التعلم</h1>
+        <p>اختر مسارك التعليمي وتقدم خطوة بخطوة نحو اكتساب المعرفة.</p>
+    </header>
+
+    <div class="paths-stats">
+        <div class="paths-stat">
+            <span>المسارات المتاحة</span>
+            <strong id="paths-total">0</strong>
+        </div>
+        <div class="paths-stat">
+            <span>المسارات قيد التعلم</span>
+            <strong id="paths-active">0</strong>
+        </div>
+        <div class="paths-stat">
+            <span>المسارات المكتملة</span>
+            <strong id="paths-completed">0</strong>
+        </div>
+    </div>
+
+    <div class="paths-section-heading">
+        <h2>اكتشف المسارات</h2>
+        <p>محتوى تعليمي دفاعي ومنظم للمبتدئين والمتعلمين.</p>
+    </div>
+
+    <div id="paths-grid" class="paths-grid"></div>
+
+    <footer class="paths-footer">
+        CYBER LAB — LEARNING PATHWAYS
+    </footer>
+
+</section>
+
+<script>
+(function () {
+    const storageKey = "cyber_lab_learning_paths";
+
+    const paths = [
+        {
+            id: "linux",
+            title: "مسار Linux",
+            category: "أنظمة التشغيل",
+            level: "مبتدئ",
+            duration: "4 مراحل",
+            description: "تعلم أساسيات Linux والتعامل مع الملفات والمجلدات والصلاحيات والطرفية.",
+            stages: [
+                "التعرف على نظام Linux",
+                "إدارة الملفات والمجلدات",
+                "الأوامر والصلاحيات",
+                "إدارة النظام الأساسية"
+            ]
+        },
+        {
+            id: "networking",
+            title: "مسار الشبكات",
+            category: "الشبكات",
+            level: "مبتدئ",
+            duration: "4 مراحل",
+            description: "تعرف على عناوين IP وDNS ومفاهيم الاتصال وبنية الشبكات.",
+            stages: [
+                "مقدمة في الشبكات",
+                "عناوين IP والمنافذ",
+                "DNS وطرق الاتصال",
+                "أساسيات حماية الشبكات"
+            ]
+        },
+        {
+            id: "python",
+            title: "مسار Python",
+            category: "البرمجة",
+            level: "مبتدئ",
+            duration: "4 مراحل",
+            description: "تعلم أساسيات البرمجة بلغة Python وبناء برامج تعليمية بسيطة.",
+            stages: [
+                "المتغيرات وأنواع البيانات",
+                "الشروط والحلقات",
+                "الدوال والقوائم",
+                "مشروع برمجي بسيط"
+            ]
+        },
+        {
+            id: "security",
+            title: "مسار الأمن السيبراني",
+            category: "الأمن السيبراني",
+            level: "مبتدئ",
+            duration: "4 مراحل",
+            description: "تعرف على مبادئ الأمن الرقمي وحماية الحسابات والبيانات.",
+            stages: [
+                "مفاهيم الأمن السيبراني",
+                "حماية الحسابات",
+                "التعرف على التصيد والاحتيال",
+                "أساسيات الاستجابة للحوادث"
+            ]
+        },
+        {
+            id: "web",
+            title: "مسار أمن الويب",
+            category: "أمن التطبيقات",
+            level: "متوسط",
+            duration: "4 مراحل",
+            description: "افهم أساسيات تطبيقات الويب ومبادئ تأمينها في بيئة تدريبية.",
+            stages: [
+                "أساسيات HTTP وHTTPS",
+                "مقدمة في HTML وCSS",
+                "مبادئ أمن تطبيقات الويب",
+                "مراجعة أمنية تعليمية"
+            ]
+        },
+        {
+            id: "privacy",
+            title: "مسار الخصوصية الرقمية",
+            category: "الحماية الشخصية",
+            level: "مبتدئ",
+            duration: "4 مراحل",
+            description: "تعلم حماية معلوماتك الشخصية وتقليل المخاطر الرقمية اليومية.",
+            stages: [
+                "مفهوم الخصوصية الرقمية",
+                "إعدادات حماية الحسابات",
+                "النسخ الاحتياطي الآمن",
+                "التعامل مع الروابط المشبوهة"
+            ]
+        }
+    ];
+
+    const grid = document.getElementById("paths-grid");
+
+    function loadProgress() {
+        try {
+            const data = JSON.parse(
+                localStorage.getItem(storageKey) || "{}"
+            );
+
+            return data && typeof data === "object" && !Array.isArray(data)
+                ? data
+                : {};
+        } catch {
+            return {};
+        }
+    }
+
+    function saveProgress(data) {
+        localStorage.setItem(storageKey, JSON.stringify(data));
+    }
+
+    function renderPaths() {
+        const progress = loadProgress();
+
+        let active = 0;
+        let completed = 0;
+
+        grid.replaceChildren();
+
+        paths.forEach(path => {
+            const rawStage = Number(progress[path.id]);
+            const stage = Number.isFinite(rawStage)
+                ? Math.max(0, Math.min(path.stages.length, Math.floor(rawStage)))
+                : 0;
+
+            const isCompleted = stage === path.stages.length;
+            const percentage = Math.round(
+                (stage / path.stages.length) * 100
+            );
+
+            if (isCompleted) {
+                completed++;
+            } else if (stage > 0) {
+                active++;
+            }
+
+            const card = document.createElement("article");
+            card.className = "path-card";
+
+            const category = document.createElement("span");
+            category.className = "path-category";
+            category.textContent = path.category;
+
+            const heading = document.createElement("h3");
+            heading.textContent = path.title;
+
+            const description = document.createElement("p");
+            description.textContent = path.description;
+
+            const details = document.createElement("div");
+            details.className = "path-details";
+
+            const level = document.createElement("span");
+            level.textContent = "المستوى: " + path.level;
+
+            const duration = document.createElement("span");
+            duration.textContent = path.duration;
+
+            details.append(level, duration);
+
+            const progressText = document.createElement("div");
+            progressText.className = "path-progress-text";
+            progressText.textContent =
+                "المراحل المكتملة: " + stage + " / " + path.stages.length;
+
+            const track = document.createElement("div");
+            track.className = "path-progress-track";
+
+            const bar = document.createElement("div");
+            bar.className = "path-progress-bar";
+            bar.style.width = percentage + "%";
+
+            track.appendChild(bar);
+
+            const stageList = document.createElement("ol");
+            stageList.className = "path-stage-list";
+
+            path.stages.forEach((stageName, index) => {
+                const item = document.createElement("li");
+                item.textContent = stageName;
+
+                if (index < stage) {
+                    item.classList.add("stage-done");
+                }
+
+                stageList.appendChild(item);
+            });
+
+            const action = document.createElement("button");
+            action.type = "button";
+            action.className = "path-action";
+
+            action.textContent = isCompleted
+                ? "إعادة المسار"
+                : stage === 0
+                    ? "ابدأ المسار"
+                    : "إكمال المرحلة التالية";
+
+            action.addEventListener("click", function () {
+                const updated = loadProgress();
+
+                updated[path.id] = isCompleted ? 0 : stage + 1;
+
+                try {
+                    saveProgress(updated);
+                    renderPaths();
+                } catch {
+                    alert("تعذر حفظ التقدم في المتصفح.");
+                }
+            });
+
+            const status = document.createElement("strong");
+            status.className = "path-status";
+            status.textContent = isCompleted
+                ? "مكتمل"
+                : stage > 0
+                    ? "قيد التعلم"
+                    : "لم يبدأ";
+
+            card.append(
+                category,
+                heading,
+                description,
+                details,
+                progressText,
+                track,
+                stageList,
+                status,
+                action
+            );
+
+            grid.appendChild(card);
+        });
+
+        document.getElementById("paths-total").textContent = paths.length;
+        document.getElementById("paths-active").textContent = active;
+        document.getElementById("paths-completed").textContent = completed;
+    }
+
+    renderPaths();
+})();
+</script>
+
+{% endblock %}

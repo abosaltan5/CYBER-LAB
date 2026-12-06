@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}إنشاء حساب | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <h1>إنشاء حساب جديد</h1>
+            <p>انضم إلى أكاديمية CYBER LAB وابدأ رحلتك التعليمية</p>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token }}"
+            >
+
+            <div class="form-group">
+                <label for="username">اسم المستخدم</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="اختر اسم مستخدم"
+                    minlength="3"
+                    maxlength="30"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="اختر كلمة مرور قوية"
+                    minlength="10"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">تأكيد كلمة المرور</label>
+                <input
+                    type="password"
+                    id="confirm_password"
+                    name="confirm_password"
+                    placeholder="أعد كتابة كلمة المرور"
+                    minlength="10"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-button auth-button">
+                إنشاء الحساب
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <p>
+                لديك حساب بالفعل؟
+                <a href="{{ url_for('login') }}">تسجيل الدخول</a>
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

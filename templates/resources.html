@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}مكتبة الموارد | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="resources-page">
+
+    <div class="resources-header">
+        <span class="resources-tag">CYBER KNOWLEDGE BASE</span>
+        <h1>مكتبة الموارد الأمنية</h1>
+        <p>
+            مكتبة تعليمية تجمع المفاهيم والمراجع الأساسية
+            لمساعدتك على فهم الأمن السيبراني.
+        </p>
+    </div>
+
+    <div class="resources-search">
+        <input
+            type="search"
+            id="resource-search"
+            placeholder="ابحث عن مورد أو موضوع..."
+            aria-label="البحث في الموارد"
+        >
+    </div>
+
+    <div class="resources-grid" id="resources-grid">
+
+        <article class="resource-card">
+            <span class="resource-number">01</span>
+            <div class="resource-icon">01</div>
+            <h2>أساسيات الأمن السيبراني</h2>
+            <p>تعرف على مفاهيم الحماية والتهديدات الرقمية ومبادئ الأمن الأساسية.</p>
+            <span class="resource-category">مبادئ أساسية</span>
+        </article>
+
+        <article class="resource-card">
+            <span class="resource-number">02</span>
+            <div class="resource-icon">02</div>
+            <h2>الشبكات والاتصالات</h2>
+            <p>تعلم أساسيات الشبكات وعناوين IP وDNS وبروتوكولات الاتصال.</p>
+            <span class="resource-category">الشبكات</span>
+        </article>
+
+        <article class="resource-card">
+            <span class="resource-number">03</span>
+            <div class="resource-icon">03</div>
+            <h2>نظام Linux</h2>
+            <p>تعرف على الملفات والمجلدات والصلاحيات والأوامر الأساسية.</p>
+            <span class="resource-category">أنظمة التشغيل</span>
+        </article>
+
+        <article class="resource-card">
+            <span class="resource-number">04</span>
+            <div class="resource-icon">04</div>
+            <h2>برمجة Python</h2>
+            <p>تعلم المتغيرات والشروط والحلقات والدوال ومعالجة الملفات.</p>
+            <span class="resource-category">البرمجة</span>
+        </article>
+
+        <article class="resource-card">
+            <span class="resource-number">05</span>
+            <div class="resource-icon">05</div>
+            <h2>التوعية بالتصيد</h2>
+            <p>تعرف على علامات الرسائل والروابط الاحتيالية وطرق التعامل معها.</p>
+            <span class="resource-category">الحماية الرقمية</span>
+        </article>
+
+        <article class="resource-card">
+            <span class="resource-number">06</span>
+            <div class="resource-icon">06</div>
+            <h2>تحليل الملفات</h2>
+            <p>تعلم فحص معلومات الملفات وبصماتها الرقمية دون تشغيل الملفات المشبوهة.</p>
+            <span class="resource-category">التحليل الدفاعي</span>
+        </article>
+
+        <article class="resource-card">
+            <span class="resource-number">07</span>
+            <div class="resource-icon">07</div>
+            <h2>حماية الحسابات</h2>
+            <p>تعرف على كلمات المرور القوية والمصادقة متعددة العوامل.</p>
+            <span class="resource-category">أمن الحسابات</span>
+        </article>
+
+        <article class="resource-card">
+            <span class="resource-number">08</span>
+            <div class="resource-icon">08</div>
+            <h2>الاستجابة للحوادث</h2>
+            <p>تعرف على خطوات التوثيق والتقييم والتعامل مع الحوادث الأمنية.</p>
+            <span class="resource-category">الدفاع والاستجابة</span>
+        </article>
+
+    </div>
+
+    <div class="resources-note">
+        <h3>ملاحظة تعليمية</h3>
+        <p>
+            هذه الموارد تمثل محتوى تعريفيًا أوليًا.
+            ستتم إضافة المراجع والدروس التفصيلية لاحقًا.
+            جميع الأنشطة مخصصة للتعلم والحماية في بيئات مصرح بها.
+        </p>
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const search = document.getElementById("resource-search");
+    const cards = document.querySelectorAll(".resource-card");
+
+    if (!search) return;
+
+    search.addEventListener("input", function () {
+        const query = this.value.trim().toLowerCase();
+
+        cards.forEach(function (card) {
+            const content = card.textContent.toLowerCase();
+            card.style.display = content.includes(query) ? "" : "none";
+        });
+    });
+});
+</script>
+
+{% endblock %}

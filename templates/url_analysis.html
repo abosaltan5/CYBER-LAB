@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}تحليل الروابط | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="url-analysis-page">
+
+    <header class="url-analysis-header">
+        <span class="url-analysis-tag">CYBER LAB - URL INTELLIGENCE</span>
+        <h1>مركز تحليل الروابط</h1>
+        <p>افحص مؤشرات الرابط محليًا للتعرف على العلامات التي قد تدل على رابط مشبوه.</p>
+    </header>
+
+    <div class="url-analysis-warning">
+        <strong>تنبيه أمني</strong>
+        <p>هذا الفحص تعليمي أولي، ولا يضمن سلامة الرابط. لن يتم فتح الرابط أو الاتصال به أو إرسال بياناته إلى أي جهة.</p>
+    </div>
+
+    <div class="url-analysis-panel">
+        <h2>فحص الرابط</h2>
+        <label for="url-input">أدخل عنوان URL للتحليل</label>
+
+        <input
+            type="text"
+            id="url-input"
+            placeholder="https://example.com"
+            autocomplete="off"
+            spellcheck="false"
+            dir="ltr"
+        >
+
+        <button type="button" id="url-analyze-btn">
+            تحليل الرابط محليًا
+        </button>
+
+        <p class="url-analysis-note">
+            لا تدخل روابط تحتوي على رموز دخول أو بيانات شخصية.
+        </p>
+    </div>
+
+    <div class="url-analysis-results" id="url-results" hidden>
+        <h2>نتائج التحليل</h2>
+
+        <div class="url-result-summary" id="url-summary"></div>
+
+        <div class="url-result-details">
+            <div class="url-result-row">
+                <span>النطاق</span>
+                <strong id="url-host">-</strong>
+            </div>
+
+            <div class="url-result-row">
+                <span>البروتوكول</span>
+                <strong id="url-protocol">-</strong>
+            </div>
+
+            <div class="url-result-row">
+                <span>طول الرابط</span>
+                <strong id="url-length">-</strong>
+            </div>
+
+            <div class="url-result-row">
+                <span>عدد النطاقات الفرعية</span>
+                <strong id="url-subdomains">-</strong>
+            </div>
+        </div>
+
+        <h3>المؤشرات المكتشفة</h3>
+        <ul class="url-indicators" id="url-indicators"></ul>
+
+        <button type="button" id="url-clear-btn" class="url-clear-btn">
+            مسح النتائج
+        </button>
+    </div>
+
+    <div class="url-analysis-tips">
+        <h2>إرشادات التحليل</h2>
+        <ul>
+            <li>تحقق من اسم النطاق حرفًا بحرف.</li>
+            <li>انتبه إلى النطاقات التي تستخدم أسماء مشابهة لمواقع معروفة.</li>
+            <li>وجود HTTPS لا يعني أن الموقع موثوق.</li>
+            <li>تجنب الروابط المختصرة مجهولة المصدر.</li>
+            <li>لا تدخل بياناتك الشخصية في مواقع غير موثوقة.</li>
+        </ul>
+    </div>
+
+    <footer class="url-analysis-footer">
+        CYBER LAB ACADEMY — ANALYZE BEFORE YOU TRUST.
+    </footer>
+
+</section>
+
+<script>
+(function () {
+    const input = document.getElementById("url-input");
+    const analyzeBtn = document.getElementById("url-analyze-btn");
+    const clearBtn = document.getElementById("url-clear-btn");
+    const results = document.getElementById("url-results");
+    const summary = document.getElementById("url-summary");
+    const indicatorsList = document.getElementById("url-indicators");
+
+    function addIndicator(message, type) {
+        const item = document.createElement("li");
+        item.textContent = message;
+        item.className = type;
+        indicatorsList.appendChild(item);
+    }
+
+    function analyzeURL() {
+        const raw = input.value.trim();
+
+        results.hidden = true;
+        indicatorsList.replaceChildren();
+
+        if (!raw) {
+            summary.textContent = "أدخل رابطًا أولًا.";
+            results.hidden = false;
+            return;
+        }
+
+        if (raw.length > 2048) {
+            summary.textContent = "الرابط طويل جدًا للتحليل.";
+            results.hidden = false;
+            return;
+        }
+
+        let parsed;
+
+        try {
+            const normalized = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)
+                ? raw
+                : "https://" + raw;
+
+            parsed = new URL(normalized);
+
+            if (!["http:", "https:"].includes(parsed.protocol)) {
+                throw new Error("Unsupported protocol");
+            }
+
+            if (!parsed.hostname || !parsed.hostname.includes(".")) {
+                throw new Error("Invalid hostname");
+            }
+        } catch {
+            summary.textContent = "صيغة الرابط غير صالحة أو غير مدعومة.";
+            results.hidden = false;
+            return;
+        }
+
+        const host = parsed.hostname.toLowerCase();
+        const labels = host.split(".");
+        const findings = [];
+
+        if (parsed.protocol !== "https:") {
+            findings.push(["الرابط لا يستخدم HTTPS.", "warning"]);
+        }
+
+        if (parsed.username || parsed.password) {
+            findings.push(["يحتوي الرابط على معلومات دخول داخل العنوان.", "danger"]);
+        }
+
+        if (host.startsWith("xn--") || host.split(".").some(x => x.startsWith("xn--"))) {
+            findings.push(["النطاق يحتوي على ترميز دولي قد يخفي تشابه الأحرف.", "warning"]);
+        }
+
+        if (host.split(".").length > 4) {
+            findings.push(["يحتوي النطاق على مستويات فرعية كثيرة.", "warning"]);
+        }
+
+        if (host.split(".").some(label => label.length > 30)) {
+            findings.push(["يوجد جزء طويل بشكل غير معتاد داخل اسم النطاق.", "warning"]);
+        }
+
+        if (raw.includes("@")) {
+            findings.push(["يحتوي النص على الرمز @؛ تحقق من وجهة الرابط الفعلية.", "warning"]);
+        }
+
+        if (parsed.port && !["80", "443"].includes(parsed.port)) {
+            findings.push(["يستخدم الرابط منفذ اتصال غير شائع.", "warning"]);
+        }
+
+        if (raw.length > 150) {
+            findings.push(["الرابط طويل بشكل ملحوظ.", "warning"]);
+        }
+
+        const shorteners = [
+            "bit.ly", "tinyurl.com", "t.co",
+            "is.gd", "cutt.ly", "shorturl.at"
+        ];
+
+        if (shorteners.includes(host)) {
+            findings.push(["يستخدم الرابط خدمة اختصار؛ الوجهة النهائية غير معروفة.", "warning"]);
+        }
+
+        if (!findings.length) {
+            addIndicator("لم تظهر مؤشرات مقلقة ضمن الفحوصات الأساسية.", "safe");
+        } else {
+            findings.forEach(([message, type]) => {
+                addIndicator(message, type);
+            });
+        }
+
+        summary.textContent = findings.length
+            ? `تم العثور على ${findings.length} مؤشر يحتاج إلى مراجعة.`
+            : "انتهى الفحص الأولي دون مؤشرات مقلقة.";
+
+        document.getElementById("url-host").textContent = host;
+        document.getElementById("url-protocol").textContent = parsed.protocol;
+        document.getElementById("url-length").textContent = raw.length + " حرف";
+        document.getElementById("url-subdomains").textContent =
+            Math.max(0, labels.length - 2);
+
+        results.hidden = false;
+    }
+
+    function clearResults() {
+        input.value = "";
+        results.hidden = true;
+        indicatorsList.replaceChildren();
+        summary.textContent = "";
+    }
+
+    analyzeBtn.addEventListener("click", analyzeURL);
+    clearBtn.addEventListener("click", clearResults);
+
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter") {
+            analyzeURL();
+        }
+    });
+})();
+</script>
+
+{% endblock %}

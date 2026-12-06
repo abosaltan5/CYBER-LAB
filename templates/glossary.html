@@ -1,0 +1,180 @@
+
+{% extends "base.html" %}
+
+{% block title %}قاموس المصطلحات | CYBER LAB{% endblock %}
+
+{% block content %}
+
+<section class="glossary-page">
+
+    <div class="glossary-header">
+        <span class="glossary-tag">CYBER TERMINOLOGY DATABASE</span>
+        <h1>قاموس المصطلحات الأمنية</h1>
+        <p>اكتشف أهم المصطلحات التقنية والأمنية مع شرح مبسط لكل مصطلح.</p>
+    </div>
+
+    <div class="glossary-search">
+        <input
+            type="search"
+            id="glossary-search"
+            placeholder="ابحث عن مصطلح..."
+            aria-label="البحث عن مصطلح"
+        >
+        <span id="glossary-count">12 مصطلحًا</span>
+    </div>
+
+    <div class="glossary-list" id="glossary-list">
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Cybersecurity</h2>
+                <span>الأمن السيبراني</span>
+            </div>
+            <p>مجموعة الممارسات والتقنيات المستخدمة لحماية الأنظمة والشبكات والبيانات من التهديدات الرقمية.</p>
+            <small>أساسيات الأمن</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Firewall</h2>
+                <span>جدار الحماية</span>
+            </div>
+            <p>نظام يراقب حركة مرور الشبكة ويسمح بالاتصالات أو يمنعها وفق قواعد أمنية محددة.</p>
+            <small>أمن الشبكات</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Phishing</h2>
+                <span>التصيد الاحتيالي</span>
+            </div>
+            <p>محاولة خداع المستخدم للحصول على معلوماته الحساسة عبر رسائل أو مواقع مزيفة.</p>
+            <small>التهديدات الرقمية</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Malware</h2>
+                <span>البرمجيات الخبيثة</span>
+            </div>
+            <p>برامج صُممت لإحداث ضرر أو تنفيذ أنشطة غير مرغوبة على الأجهزة والأنظمة.</p>
+            <small>تحليل الملفات</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Encryption</h2>
+                <span>التشفير</span>
+            </div>
+            <p>تحويل البيانات إلى صيغة غير مقروءة إلا باستخدام مفتاح أو وسيلة فك التشفير المناسبة.</p>
+            <small>حماية البيانات</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Authentication</h2>
+                <span>المصادقة</span>
+            </div>
+            <p>عملية التحقق من هوية المستخدم قبل السماح له بالوصول إلى حساب أو نظام.</p>
+            <small>أمن الحسابات</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>IP Address</h2>
+                <span>عنوان بروتوكول الإنترنت</span>
+            </div>
+            <p>عنوان رقمي يُستخدم للتعرف على جهاز أو واجهة شبكة والتواصل معها عبر الشبكة.</p>
+            <small>الشبكات</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>DNS</h2>
+                <span>نظام أسماء النطاقات</span>
+            </div>
+            <p>نظام يحوّل أسماء النطاقات مثل example.com إلى عناوين IP يمكن للأجهزة استخدامها.</p>
+            <small>الشبكات</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Vulnerability</h2>
+                <span>ثغرة أمنية</span>
+            </div>
+            <p>نقطة ضعف في برنامج أو نظام قد تؤثر في أمنه إذا لم تتم معالجتها.</p>
+            <small>تقييم المخاطر</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Patch</h2>
+                <span>تحديث أمني</span>
+            </div>
+            <p>تعديل برمجي يُصدر لإصلاح أخطاء أو معالجة ثغرات وتحسين أمان البرنامج.</p>
+            <small>حماية الأنظمة</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Hash</h2>
+                <span>البصمة الرقمية</span>
+            </div>
+            <p>قيمة تنتج عن تمرير البيانات عبر دالة تجزئة، وتُستخدم للمساعدة في التحقق من سلامة الملفات.</p>
+            <small>تحليل الملفات</small>
+        </article>
+
+        <article class="glossary-item">
+            <div class="glossary-term">
+                <h2>Backup</h2>
+                <span>النسخ الاحتياطي</span>
+            </div>
+            <p>إنشاء نسخة إضافية من البيانات لاستخدامها عند فقدان البيانات الأصلية أو تلفها.</p>
+            <small>استمرارية العمل</small>
+        </article>
+
+    </div>
+
+    <div class="glossary-empty" id="glossary-empty" hidden>
+        لا توجد مصطلحات مطابقة لبحثك.
+    </div>
+
+    <div class="glossary-note">
+        <h3>CYBER LAB KNOWLEDGE</h3>
+        <p>هذا القاموس مرجع تعليمي مبسط، وستتم إضافة المزيد من المصطلحات والتصنيفات لاحقًا.</p>
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const search = document.getElementById("glossary-search");
+    const items = document.querySelectorAll(".glossary-item");
+    const count = document.getElementById("glossary-count");
+    const empty = document.getElementById("glossary-empty");
+
+    if (!search) return;
+
+    function filterTerms() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+
+        items.forEach(function (item) {
+            const content = item.textContent.toLowerCase();
+            const matches = content.includes(query);
+
+            item.hidden = !matches;
+
+            if (matches) visible++;
+        });
+
+        count.textContent = visible + " من " + items.length + " مصطلحًا";
+        empty.hidden = visible !== 0;
+    }
+
+    search.addEventListener("input", filterTerms);
+    filterTerms();
+});
+</script>
+
+{% endblock %}

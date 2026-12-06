@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}سجل النظام | CYBER LAB{% endblock %}
+
+{% block content %}
+<section class="system-logs-page">
+
+    <header class="logs-header">
+        <div>
+            <h1>سجل النظام</h1>
+            <p>متابعة الأحداث والأنشطة التعليمية داخل CYBER LAB.</p>
+        </div>
+        <span class="logs-status">SYSTEM MONITOR</span>
+    </header>
+
+    <div class="logs-stats">
+        <div class="log-stat-card">
+            <span>إجمالي الأحداث</span>
+            <strong id="logs-total">0</strong>
+        </div>
+        <div class="log-stat-card">
+            <span>أحداث معلوماتية</span>
+            <strong id="logs-info">0</strong>
+        </div>
+        <div class="log-stat-card">
+            <span>تنبيهات تعليمية</span>
+            <strong id="logs-warning">0</strong>
+        </div>
+    </div>
+
+    <div class="logs-toolbar">
+        <input type="search" id="logs-search"
+               placeholder="ابحث في سجل الأحداث...">
+
+        <select id="logs-filter">
+            <option value="all">جميع الأحداث</option>
+            <option value="info">معلومات</option>
+            <option value="warning">تنبيهات</option>
+            <option value="success">نجاح</option>
+        </select>
+
+        <button type="button" id="logs-refresh">تحديث العرض</button>
+    </div>
+
+    <div class="logs-table-wrapper">
+        <table class="logs-table">
+            <thead>
+                <tr>
+                    <th>الوقت</th>
+                    <th>نوع الحدث</th>
+                    <th>التفاصيل</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody id="logs-body"></tbody>
+        </table>
+    </div>
+
+    <p class="logs-empty" id="logs-empty">
+        لا توجد أحداث لعرضها حالياً.
+    </p>
+
+    <div class="logs-footer">
+        <span>CYBER LAB SYSTEM MONITOR</span>
+        <span>عرض تعليمي محلي</span>
+    </div>
+
+</section>
+
+<script>
+(() => {
+    const events = [
+        {
+            time: new Date().toLocaleString(),
+            type: "info",
+            details: "تم فتح واجهة سجل النظام.",
+            status: "معلومات"
+        },
+        {
+            time: new Date().toLocaleString(),
+            type: "success",
+            details: "واجهة المراقبة التعليمية جاهزة.",
+            status: "ناجح"
+        },
+        {
+            time: new Date().toLocaleString(),
+            type: "warning",
+            details: "هذا مثال تعليمي على عرض التنبيهات.",
+            status: "تنبيه"
+        }
+    ];
+
+    const body = document.getElementById("logs-body");
+    const search = document.getElementById("logs-search");
+    const filter = document.getElementById("logs-filter");
+    const empty = document.getElementById("logs-empty");
+
+    function renderLogs() {
+        const query = search.value.trim().toLowerCase();
+        const selected = filter.value;
+
+        const filtered = events.filter(event => {
+            const matchesSearch =
+                event.details.toLowerCase().includes(query) ||
+                event.status.toLowerCase().includes(query);
+
+            const matchesFilter =
+                selected === "all" || event.type === selected;
+
+            return matchesSearch && matchesFilter;
+        });
+
+        body.replaceChildren();
+
+        filtered.forEach(event => {
+            const row = document.createElement("tr");
+
+            [event.time, event.status, event.details, event.status]
+                .forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+                    row.appendChild(cell);
+                });
+
+            row.children[1].textContent =
+                event.type === "info" ? "معلومات" :
+                event.type === "warning" ? "تنبيه" : "نجاح";
+
+            row.children[3].className = "log-status " + event.type;
+
+            body.appendChild(row);
+        });
+
+        empty.hidden = filtered.length > 0;
+
+        document.getElementById("logs-total").textContent = events.length;
+        document.getElementById("logs-info").textContent =
+            events.filter(e => e.type === "info").length;
+        document.getElementById("logs-warning").textContent =
+            events.filter(e => e.type === "warning").length;
+    }
+
+    search.addEventListener("input", renderLogs);
+    filter.addEventListener("change", renderLogs);
+    document.getElementById("logs-refresh")
+        .addEventListener("click", renderLogs);
+
+    renderLogs();
+})();
+</script>
+{% endblock %}
