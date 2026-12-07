@@ -7,7 +7,7 @@ from flask import (
 )
 
 from config import Config, BASE_DIR
-from database import get_connection
+from database import get_connection, init_db
 from auth import register_user, login_user
 from security import (
     generate_csrf_token,
@@ -28,6 +28,7 @@ from certificates import issue_certificate
 
 app = Flask(__name__)
 app.config.from_object(Config)
+init_db()
 
 
 @app.before_request
